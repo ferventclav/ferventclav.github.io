@@ -393,7 +393,7 @@
     var stageTitle = document.getElementById('stageTitle');
     var dotsEl = document.getElementById('dots');
     var gTimer = document.getElementById('gTimer');
-    var SITE = 'https://ferventclav.github.io/#play';
+    var SITE = 'https://ferventclav.github.io/work/#play';
 
     var showBest = function () {
       var e = bestScore('bt-best-edge-v2', 100), l = bestScore('bt-best-label', LABELS.length);

@@ -1,460 +1,585 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Bahniman Talukdar · Product, analytics and strategy</title>
-<meta name="description" content="Bahniman Talukdar. What I built in 45 months on Core HRMS at Darwinbox, the calls behind it, and what I have done since at XLRI Jamshedpur. Three case studies, two games built from real decisions, and the Startup Lab.">
-<meta property="og:title" content="Bahniman Talukdar">
-<meta property="og:description" content="What I built at Darwinbox, the calls behind it, and two games that let you make the same calls. Now at XLRI Jamshedpur.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Bahniman Talukdar</title>
+<meta name="description" content="I fix work that gets lost between people. A small working town shows how it happens, and three projects show what I did about it.">
+<link rel="canonical" href="https://ferventclav.github.io/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://ferventclav.github.io/">
-<meta property="og:image" content="https://ferventclav.github.io/og.png">
+<meta property="og:title" content="Bahniman Talukdar">
+<meta property="og:description" content="I fix work that gets lost between people. A small working town shows how it happens, and three projects show what I did about it.">
+<meta property="og:image" content="https://ferventclav.github.io/town.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Bahniman Talukdar portfolio: Spec it. Ship it. Then find out what it broke.">
+<meta property="og:image:alt" content="A small model town seen from above, full of people carrying paper slips">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="canonical" href="https://ferventclav.github.io/">
-<meta name="theme-color" content="#f3ecdf" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#191613" media="(prefers-color-scheme: dark)">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%231f5cff'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='Georgia,serif' font-style='italic' font-size='28' fill='%23fffaf1'%3Eb%3C/text%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&family=Space+Mono:wght@400;700&display=swap">
-<link rel="stylesheet" href="site.css">
-<script>
-  (function () {
-    var t = null;
-    try { t = localStorage.getItem('theme'); } catch (e) {}
-    if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
-  })();
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 13c5 0 8 9 8 17H8c0-8 3-17 8-17Z' fill='%23D8503F'/%3E%3Ccircle cx='16' cy='9' r='6.5' fill='%238A5A3C'/%3E%3Cpath d='M9.5 9a6.5 6.5 0 0 1 13 0c-4-2.500-9-2.500-13 0Z' fill='%2322202a'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/funnel-display.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/funnel-sans.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face{font-family:"Funnel Display";font-weight:400 700;font-display:swap;src:url(fonts/funnel-display.woff2) format("woff2")}@font-face{font-family:"Funnel Sans";font-weight:400 600;font-display:swap;src:url(fonts/funnel-sans.woff2) format("woff2")}</style>
+<style>/* web-studio site kit v1 (19 Oct 2026). The glass bar, progress line, theme reveal, reveals,
+   lift and press, and every fallback. It reads the design system's own tokens; a system that
+   needs different values sets the --kit-* variables after this file (build_page.py does). */
+:root{
+  --kit-top:var(--top,64px);
+  --kit-paper:var(--canvas,var(--bg,#faf9f6));
+  --kit-solid:var(--surface,var(--card,#ffffff));
+  --kit-ink:var(--ink,var(--label,#141313));
+  --kit-line:var(--line,var(--sep,rgba(0,0,0,.08)));
+  --kit-bar:color-mix(in srgb,var(--kit-paper) 66%,transparent);
+  --kit-blur:18px;
+  color-scheme:light;
+}
+:root[data-theme="dark"]{color-scheme:dark}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark}}
+html{scroll-padding-top:calc(var(--kit-top) + 20px)}
+html.kit-smooth{scroll-behavior:auto}
+/* GPU layer only while a glide runs. A permanent will-change layer makes Chrome on Windows drop ClearType, so all text looks soft (measured 6 Nov 2026). */
+html.kit-gliding main[data-kit-glide]{will-change:transform}
+
+/* Glass top bar. Layout inside it belongs to the page. */
+.kit-top{position:fixed;inset:0 0 auto 0;height:var(--kit-top);z-index:60;display:flex;align-items:center;
+  background:var(--kit-bar);-webkit-backdrop-filter:blur(var(--kit-blur));backdrop-filter:blur(var(--kit-blur));
+  border-bottom:1px solid var(--kit-line);transition:box-shadow .3s ease}
+.kit-top.is-scrolled{box-shadow:0 1px 0 var(--kit-line),0 8px 24px -18px rgba(0,0,0,.35)}
+.kit-progress{position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--kit-ink);
+  transform-origin:0 50%;transform:scaleX(0);pointer-events:none}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.kit-top{background:var(--kit-paper)}}
+@media (prefers-reduced-transparency:reduce){.kit-top{background:var(--kit-paper);-webkit-backdrop-filter:none;backdrop-filter:none}}
+
+/* Theme switch: circular reveal from the button. */
+html.vt-theme::view-transition-old(root){animation:none;z-index:1}
+html.vt-theme::view-transition-new(root){animation:kitReveal .55s cubic-bezier(.4,0,.2,1) both;z-index:2}
+@keyframes kitReveal{from{clip-path:circle(0 at var(--vx,95%) var(--vy,3%))}to{clip-path:circle(150% at var(--vx,95%) var(--vy,3%))}}
+[data-kit-theme] svg{transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+:root[data-theme="dark"] [data-kit-theme] svg{transform:rotate(90deg)}
+[data-kit-theme] .kit-sun{display:none}
+:root[data-theme="dark"] [data-kit-theme] .kit-sun{display:block}
+:root[data-theme="dark"] [data-kit-theme] .kit-moon{display:none}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) [data-kit-theme] .kit-sun{display:block}
+  :root:not([data-theme="light"]) [data-kit-theme] .kit-moon{display:none}
+  :root:not([data-theme="light"]) [data-kit-theme] svg{transform:rotate(90deg)}
+}
+
+/* Reveals: 18px rise and fade, once. .kit-done releases transform for hover rules. */
+.kit-js [data-reveal]:not(.kit-done){opacity:0;transform:translateY(18px)}
+.kit-js [data-reveal].in:not(.kit-done){opacity:1;transform:none;
+  transition:opacity .6s ease var(--kit-d,0ms),transform .7s cubic-bezier(.2,.8,.2,1) var(--kit-d,0ms)}
+
+/* Lift and press. The strip under a lifted card keeps the pointer inside it (no hover flicker). */
+.kit-lift{position:relative;transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s ease,border-color .25s ease}
+.kit-lift::after{content:"";position:absolute;left:0;right:0;top:100%;height:6px}
+.kit-lift:hover{transform:translateY(-3px)}
+.kit-press{transition:transform .12s ease}
+.kit-press:active{transform:scale(.97)}
+
+[data-kit-nav] a[aria-current="true"]{color:var(--kit-ink)}
+:focus-visible{outline:2px solid var(--kit-ink);outline-offset:3px}
+
+@media (prefers-reduced-motion:reduce){
+  ::view-transition-old(root),::view-transition-new(root){animation:none!important}
+  .kit-js [data-reveal]{opacity:1!important;transform:none!important;transition:none!important}
+  .kit-lift:hover,.kit-press:active{transform:none}
+  [data-kit-theme] svg{transition:none}
+}
+@media print{
+  .kit-js [data-reveal]{opacity:1!important;transform:none!important}
+  .kit-top{position:static;backdrop-filter:none;-webkit-backdrop-filter:none}
+}
+</style>
+<style>:root{--bg:#E4E9F7;--canvas:var(--bg);--ink:#16161d;--ink2:#40404e;--line:rgba(22,22,29,.16);--field:#ffffff;--on:#16161d;--onT:#ffffff;--rose:#D9698A;--mint:#4FA67C;--lost:#BF3527;--top:60px;
+  --d:"Funnel Display",system-ui,sans-serif;--s:"Funnel Sans",system-ui,sans-serif;--pad:clamp(20px,4.4vw,88px);--col:min(37vw,540px)}
+:root[data-theme="dark"]{--bg:#161a2b;--ink:#f3f1ea;--ink2:#c3c2cf;--line:rgba(243,241,234,.2);--field:#0d0e16;--lost:#FF8E7D;--on:#f3f1ea;--onT:#16161d}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#161a2b;--ink:#f3f1ea;--ink2:#c3c2cf;--line:rgba(243,241,234,.2);--field:#0d0e16;--lost:#FF8E7D;--on:#f3f1ea;--onT:#16161d}}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html,body{overflow-x:clip}
+html{background:var(--bg);-webkit-text-size-adjust:100%;scroll-padding-top:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 var(--s)}
+button,input,select{font:inherit;color:inherit}
+h1,h2,p,ul,ol{margin:0;padding:0}ul,ol{list-style:none}
+a{color:inherit;text-underline-offset:4px;text-decoration-thickness:1.5px}
+::selection{background:var(--ink);color:var(--bg)}
+.skip{position:fixed;left:16px;top:-60px;z-index:99;background:var(--on);color:var(--onT);padding:10px 16px;border-radius:10px}.skip:focus{top:10px}
+
+.top{height:var(--top);background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:none;border:0;box-shadow:inset 0 -1px 0 var(--line);padding:0 var(--pad);gap:28px;transition:none}
+.top.is-scrolled{box-shadow:inset 0 -1px 0 var(--line)}
+.name{font:600 17px/1 var(--d);text-decoration:none;margin-right:auto;padding:12px 0;white-space:nowrap}
+.top nav{display:flex;gap:26px}.top nav a{font-size:16px;text-decoration:none;color:var(--ink2);padding:12px 0}.top nav a:hover,.top nav a[aria-current="true"]{color:var(--ink)}
+.snd,.theme{width:44px;height:44px;display:grid;place-items:center;border:0;background:none;cursor:pointer;border-radius:12px}
+.theme{margin-right:-11px}.snd{margin-right:-18px}.snd .on,.snd[aria-pressed="true"] .off{display:none}.snd[aria-pressed="true"] .on{display:block}
+.snd svg,.theme svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;grid-area:1/1}
+
+.stage{position:fixed;top:var(--top);right:0;bottom:0;left:calc(var(--pad) + var(--col) + 12px);z-index:1;overflow:hidden}
+.stage canvas{display:block;width:100%;height:100%;touch-action:pan-y;cursor:grab;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 60px);mask-image:linear-gradient(90deg,transparent 0,#000 60px)}
+.stage canvas.drag{cursor:grabbing}
+#labels{pointer-events:none}
+#labels span{position:absolute;left:0;top:0;white-space:nowrap;font:500 15px/1.25 var(--s);color:var(--ink);background:var(--bg);padding:4px 9px;border-radius:8px;box-shadow:inset 0 0 0 1px var(--line);text-align:center}
+#labels span b{display:block;font:600 26px/1 var(--d)}
+#labels span.wrap{white-space:normal;width:104px;font-size:14px;padding:4px 6px}
+#labels span.num{font:600 14px/1 var(--d);padding:4px 7px}
+
+main{position:relative;z-index:2;width:calc(var(--pad) + var(--col));padding-left:var(--pad)}
+.step{min-height:126svh;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:18px;padding:calc(var(--top) + 32px) 0 48px}
+.step:not(.hero,.last){justify-content:flex-start;padding-top:calc(var(--top) + 11svh)}
+.hero{min-height:100svh;gap:15px}.hero .small{display:flex;flex-wrap:wrap;gap:2px 15px;align-items:baseline}.hero .small .lk{padding:4px 0;font-size:15px}#go{scroll-margin-top:calc(var(--st,0px) + var(--top) + 14px)}.tool{min-height:170svh}
+.who{font:500 19px/1.4 var(--d)}
+.last{min-height:100svh}
+h1{font:600 clamp(40px,min(4.3vw,7.4vh),66px)/1.02 var(--d);letter-spacing:-.022em;text-wrap:balance}
+h2{font:600 clamp(30px,2.9vw,44px)/1.08 var(--d);letter-spacing:-.016em;text-wrap:balance;margin-bottom:4px}
+.lead{font-size:19px;line-height:1.5}
+.small{font-size:15px;line-height:1.5;color:var(--ink2)}
+.count{font:600 21px/1.3 var(--d);text-wrap:balance;font-variant-numeric:tabular-nums}
+.ans{font:500 19px/1.4 var(--d)}
+.score{display:block;width:100%;height:auto;margin:2px 0 -6px;overflow:visible}.score rect{fill:var(--ink);stroke:var(--ink);stroke-width:1.5;transition:transform .16s,fill .25s,stroke .25s}.score rect[data-s="lost"]{fill:transparent;stroke:var(--lost);stroke-dasharray:3 2.5}.score rect[data-s="wait"]{fill:transparent;stroke:var(--line)}.score rect.hit{transform:translateY(-5px)}.score path{stroke:var(--lost);stroke-width:2;fill:none}
+.bet{width:100%;display:grid;gap:6px}.bet b{font:600 34px/1 var(--d);font-variant-numeric:tabular-nums;margin-right:6px}.bet input{width:100%;height:32px;margin:0;accent-color:var(--ink);cursor:pointer}
+.after{display:grid;gap:18px;width:100%}.rate{display:grid;gap:8px}.opts.three{grid-template-columns:repeat(3,1fr)}.opts.three .o{text-align:center}
+.say{width:100%;height:58px;border:1.5px solid var(--ink);border-radius:12px;background:var(--field);padding:0 16px;font:600 24px/1.2 var(--d)}.say::placeholder{color:var(--ink2);opacity:.75}
+.row{display:flex;flex-wrap:wrap;gap:12px}
+.b{min-height:48px;padding:0 20px;border-radius:12px;border:1.5px solid var(--ink);background:transparent;font:600 17px/1 var(--d);cursor:pointer;transition:background .15s,color .15s,transform .12s}
+.b:hover{background:var(--field)}.b:active{transform:scale(.97)}
+.b:disabled{border-style:dashed;background:transparent;color:var(--ink2);cursor:default}
+.b.main{background:var(--on);color:var(--onT)}.b.main:disabled{background:transparent;color:var(--ink2)}.b.main:not(:disabled):hover{background:var(--ink2)}
+.opts{display:grid;gap:8px;width:100%}.opts.two{grid-template-columns:1fr 1fr}.opts.four{grid-template-columns:1fr 1fr}
+.o{min-height:46px;padding:9px 14px;border-radius:12px;border:1.5px solid var(--line);background:transparent;text-align:left;font-size:17px;line-height:1.3;cursor:pointer;transition:background .15s,color .15s,border-color .15s}
+.o:hover{border-color:var(--ink)}.o[aria-pressed="true"]{background:var(--on);color:var(--onT);border-color:var(--on)}
+.o span{display:block;font-size:15px;color:var(--ink2)}.o[aria-pressed="true"] span{color:inherit}
+a.b{display:inline-grid;place-items:center;text-decoration:none}
+.menu{display:none}
+.links{display:flex;flex-wrap:wrap;gap:4px 24px}.links a,.lk{font-weight:600;padding:9px 0}
+.lk{border:0;background:none;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1.5px;cursor:pointer}
+.chg{display:grid;gap:9px;width:100%}.chg li{display:grid;grid-template-columns:12px 1fr;gap:12px}.chg li::before{content:"";width:12px;height:12px;border-radius:3px;margin-top:7px;background:var(--rose)}.chg.v2 li::before{background:var(--mint)}
+.shots{display:none}.nw{white-space:nowrap}
+.res{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.sent{font:500 21px/2 var(--d)}
+.sent input,.sent select{font:600 21px/1.2 var(--d);height:38px;border:0;border-radius:9px;background:var(--field);padding:0 9px;max-width:100%;field-sizing:content;min-width:60px}
+.sent select{cursor:pointer}
+.qs{display:grid;gap:2px;width:100%}
+.qs b{font:600 15px/1.6 var(--d);white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--lost)}.qs label{display:grid;grid-template-columns:24px 1fr auto;gap:12px;padding:7px 0;cursor:pointer;line-height:1.42}
+.qs input{appearance:none;width:24px;height:24px;margin:1px 0 0;border:1.5px solid var(--ink);border-radius:7px;background:var(--field);cursor:pointer;display:grid;place-items:center}
+.qs input:checked{background:var(--on);border-color:var(--on)}.qs input:checked::after{content:"";width:11px;height:6px;border:solid var(--onT);border-width:0 0 2.5px 2.5px;transform:translateY(-2px) rotate(-45deg)}
+.acc{display:grid;gap:8px;width:100%}.acc .o{width:100%}.acc p{padding:10px 14px 8px}.acc .o[aria-pressed="false"]+p{display:none}
+.list{width:100%}.list li{padding:14px 0;border-top:1px solid var(--line);display:grid;gap:2px}.list li:last-child{border-bottom:1px solid var(--line)}
+.list a,.list b{font:600 19px/1.4 var(--d);justify-self:start}.list span{color:var(--ink2);font-size:16px}
+.keys{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;width:100%;max-width:420px}
+.keys button{height:104px;border:1.5px solid var(--ink);border-radius:4px 4px 10px 10px;background:var(--field);font:600 16px/1 var(--d);display:grid;align-content:end;justify-content:center;padding:0 0 12px;cursor:pointer;transition:transform .08s,background .12s}
+.keys button:hover{background:var(--bg)}.keys button:active{transform:translateY(4px)}
+.mail a{font:600 clamp(22px,2.1vw,32px)/1.3 var(--d)}
+
+.diary{position:absolute;right:28px;bottom:28px;width:min(360px,calc(100% - 40px));background:var(--field);border-radius:16px;padding:16px 18px 18px;box-shadow:inset 0 0 0 1.5px var(--line)}
+.dh{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}.dh strong{display:block;font:600 22px/1.2 var(--d)}.dh span{color:var(--ink2);font-size:15px}
+.dh button{width:44px;height:44px;margin:-9px -11px 0 0;border:0;background:none;cursor:pointer;display:grid;place-items:center;border-radius:12px}.dh svg{width:20px;height:20px;stroke:currentColor;stroke-width:2;stroke-linecap:round;fill:none}
+.diary ol{margin:12px 0 14px;display:grid;gap:8px;font-size:15.5px;line-height:1.4}.diary li{display:grid;grid-template-columns:74px 1fr;gap:8px}.diary time{color:var(--ink2);font-variant-numeric:tabular-nums}.diary li.bad span{font-weight:600}
+dialog{border:0;border-radius:16px;padding:14px;background:var(--bg);color:var(--ink);width:min(1500px,94vw);max-width:none}dialog img{display:block;width:100%;height:auto;border-radius:8px;margin-bottom:12px}dialog::backdrop{background:rgba(10,10,16,.6)}
+:focus-visible{outline:2.5px solid var(--ink);outline-offset:3px}
+
+@media (min-width:2000px){:root{--pad:max(88px,calc((100vw - 2000px)/2));--col:600px}}
+@media (max-width:860px){
+  :root{--pad:20px;--col:calc(100vw - 40px);--top:52px;--sh:35svh}
+  body{font-size:17px}.top{gap:16px;box-shadow:none}.top.is-scrolled{box-shadow:none}.menu{display:block;min-height:44px;padding:0 10px;margin-right:-10px;border:0;background:none;font:600 16px/1 var(--d);cursor:pointer}.top nav{display:none;position:absolute;left:0;right:0;top:100%;background:var(--bg);padding:4px 20px 14px;gap:0;box-shadow:inset 0 -1px 0 var(--line)}.top nav.open{display:grid}.top nav a{font:600 22px/1.2 var(--d);padding:12px 0;color:var(--ink)}
+  .stage{left:0;right:0;top:0;bottom:auto;height:calc(var(--st,var(--sh)) + var(--top));padding-top:var(--top);transition:height .35s;background:var(--bg);box-shadow:inset 0 -1px 0 var(--line)}
+  .stage canvas{-webkit-mask-image:none;mask-image:none;height:calc(100% - 1px)}
+  #labels{position:absolute;inset:var(--top) 0 0}#labels span{font-size:13.5px;padding:3px 7px}#labels span b{font-size:20px}
+  main{width:auto;padding:0 20px;z-index:0}
+  .step,.step:not(.hero,.last){min-height:0;justify-content:flex-start;padding:28px 0 30svh;scroll-margin-top:calc(var(--sh) + var(--top))}
+  .hero{padding-top:calc(var(--sh) + var(--top) + 24px)}
+  :root[data-at="yours"],:root[data-at="hello"]{--st:46svh}.step.tool,.step.last{padding-top:calc(28px + 11svh)}.snd{margin-right:-14px}.hero .small .lk{padding:9px 0}#townno{width:100%}
+  h1{font-size:37px}h2{font-size:31px}.lead{font-size:18px}
+  .diary{left:12px;right:12px;bottom:12px;width:auto;padding:12px 14px}.diary ol{margin:8px 0 10px;gap:5px}
+  .res{position:static;width:100%;height:auto;clip-path:none;display:grid;gap:4px}.res li{display:grid;grid-template-columns:30px 1fr;align-items:baseline}.res b{font:600 20px/1.3 var(--d)}
+  .diary li:nth-child(n+3),.diary .b{display:none}.diary{padding-bottom:8px}
+  .last{min-height:60svh}
+}
+@media (max-width:860px) and (max-height:640px){:root{--sh:32svh}}
+.no3d .stage{display:none}.no3d main{width:auto;max-width:720px;margin:0 auto;padding:0 20px}.no3d .step{min-height:0;padding:72px 0 0}.no3d .shots{display:block;width:100%}.no3d .shots img{width:100%;height:auto;border-radius:10px}.no3d .b3{display:none}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<script>window.KIT={lerp:.09,offset:{valueOf:()=>innerWidth<=860?document.getElementById('stage').offsetHeight:0}}</script>
+<script>(function(){var e=`1.3.32`;function t(e,t,n){return Math.max(e,Math.min(t,n))}function n(e,t,n){return(1-n)*e+n*t}function r(e,t,r,i){return n(e,t,1-Math.exp(-r*i))}function i(e,t){return(e%t+t)%t}var a=class{isRunning=!1;value=0;from=0;to=0;currentTime=0;lerp;duration;easing;onUpdate;advance(e){if(!this.isRunning)return;let n=!1;if(this.duration&&this.easing){this.currentTime+=e;let r=t(0,this.currentTime/this.duration,1);n=r>=1;let i=n?1:this.easing(r);this.value=this.from+(this.to-this.from)*i}else this.lerp?(this.value=r(this.value,this.to,this.lerp*60,e),Math.abs(this.to-this.value)<.05&&(this.value=this.to,n=!0)):(this.value=this.to,n=!0);n&&this.stop(),this.onUpdate?.(this.value,n)}stop(){this.isRunning=!1}fromTo(e,t,{lerp:n,duration:r,easing:i,onStart:a,onUpdate:o}){this.from=this.value=e,this.to=t,this.lerp=n,this.duration=r,this.easing=i,this.currentTime=0,this.isRunning=!0,a?.(),this.onUpdate=o}};function o(e,t){let n;return function(...r){clearTimeout(n),n=setTimeout(()=>{n=void 0,e.apply(this,r)},t)}}var s=class{wrapper;content;width=0;height=0;scrollHeight=0;scrollWidth=0;debouncedResize;wrapperResizeObserver;contentResizeObserver;constructor(e,t,{autoResize:n=!0,debounce:r=250}={}){this.wrapper=e,this.content=t,n&&(this.debouncedResize=o(this.resize,r),this.wrapper instanceof Window?window.addEventListener(`resize`,this.debouncedResize):(this.wrapperResizeObserver=new ResizeObserver(this.debouncedResize),this.wrapperResizeObserver.observe(this.wrapper)),this.contentResizeObserver=new ResizeObserver(this.debouncedResize),this.contentResizeObserver.observe(this.content)),this.resize()}destroy(){this.wrapperResizeObserver?.disconnect(),this.contentResizeObserver?.disconnect(),this.wrapper===window&&this.debouncedResize&&window.removeEventListener(`resize`,this.debouncedResize)}resize=()=>{this.onWrapperResize(),this.onContentResize()};onWrapperResize=()=>{this.wrapper instanceof Window?(this.width=window.innerWidth,this.height=window.innerHeight):(this.width=this.wrapper.clientWidth,this.height=this.wrapper.clientHeight)};onContentResize=()=>{this.wrapper instanceof Window?(this.scrollHeight=this.content.scrollHeight,this.scrollWidth=this.content.scrollWidth):(this.scrollHeight=this.wrapper.scrollHeight,this.scrollWidth=this.wrapper.scrollWidth)};get limit(){return{x:this.scrollWidth-this.width,y:this.scrollHeight-this.height}}},c=class{events={};emit(e,...t){let n=this.events[e]||[];for(let e=0,r=n.length;e<r;e++)n[e]?.(...t)}on(e,t){return this.events[e]?this.events[e].push(t):this.events[e]=[t],()=>{this.events[e]=this.events[e]?.filter(e=>t!==e)}}off(e,t){this.events[e]=this.events[e]?.filter(e=>t!==e)}destroy(){this.events={}}};let l=/* @__PURE__ */ new Set([`button`,`checkbox`,`image`,`reset`,`submit`]);function u(e,t){return e instanceof HTMLElement?e.matches(`button, summary`)||e instanceof HTMLInputElement&&l.has(e.type)?t===` `:e.isContentEditable||e.matches(`input, textarea, select, video, audio, embed, object`)||e.localName.includes(`-`)&&!e.shadowRoot:!1}function d({key:e,shiftKey:t},n,r,i){if(t&&e!==` `)return;let a=n*.875;if(e===`ArrowUp`)return{deltaX:0,deltaY:-40};if(e===`ArrowDown`)return{deltaX:0,deltaY:40};if(e===`ArrowLeft`)return{deltaX:-40,deltaY:0};if(e===`ArrowRight`)return{deltaX:40,deltaY:0};if(e===`PageUp`)return{deltaX:0,deltaY:-a};if(e===`PageDown`)return{deltaX:0,deltaY:a};if(e===` `)return{deltaX:0,deltaY:t?-a:a};if(e===`Home`)return{deltaX:0,deltaY:-r};if(e===`End`)return{deltaX:0,deltaY:i-r}}let f={passive:!1};function p(e,t){return e===1?16.666666666666668:e===2?t:1}var m=class{element;options;touchStart={x:0,y:0};lastDelta={x:0,y:0};window={width:0,height:0};emitter=new c;constructor(e,t={wheelMultiplier:1,touchMultiplier:1}){this.element=e,this.options=t,window.addEventListener(`resize`,this.onWindowResize),this.onWindowResize(),this.element.addEventListener(`wheel`,this.onWheel,f),this.element.addEventListener(`touchstart`,this.onTouchStart,f),this.element.addEventListener(`touchmove`,this.onTouchMove,f),this.element.addEventListener(`touchend`,this.onTouchEnd,f)}on(e,t){return this.emitter.on(e,t)}destroy(){this.emitter.destroy(),window.removeEventListener(`resize`,this.onWindowResize),this.element.removeEventListener(`wheel`,this.onWheel,f),this.element.removeEventListener(`touchstart`,this.onTouchStart,f),this.element.removeEventListener(`touchmove`,this.onTouchMove,f),this.element.removeEventListener(`touchend`,this.onTouchEnd,f)}onTouchStart=e=>{let{clientX:t,clientY:n}=e.targetTouches?e.targetTouches[0]:e;this.touchStart.x=t,this.touchStart.y=n,this.lastDelta={x:0,y:0},this.emitter.emit(`scroll`,{deltaX:0,deltaY:0,event:e})};onTouchMove=e=>{let{clientX:t,clientY:n}=e.targetTouches?e.targetTouches[0]:e,r=-(t-this.touchStart.x)*this.options.touchMultiplier,i=-(n-this.touchStart.y)*this.options.touchMultiplier;this.touchStart.x=t,this.touchStart.y=n,this.lastDelta={x:r,y:i},this.emitter.emit(`scroll`,{deltaX:r,deltaY:i,event:e})};onTouchEnd=e=>{this.emitter.emit(`scroll`,{deltaX:this.lastDelta.x,deltaY:this.lastDelta.y,event:e})};onWheel=e=>{let{deltaMode:t}=e,{deltaX:n,deltaY:r}=e,i=p(t,this.window.width),a=p(t,this.window.height);n*=i,r*=a,n*=this.options.wheelMultiplier,r*=this.options.wheelMultiplier,this.emitter.emit(`scroll`,{deltaX:n,deltaY:r,event:e})};onWindowResize=()=>{this.window={width:window.innerWidth,height:window.innerHeight}}};let h=e=>Math.min(1,1.001-2**(-10*e)),g=/* @__PURE__ */ new WeakMap;var _=class n{_isScrolling=!1;_isStopped=!1;_isLocked=!1;_isManuallyLocked=!1;_preventNextNativeScrollEvent=!1;_resetVelocityTimeout=null;_rafId=null;_isDraggingSelection=!1;_pressedNode=null;nestedInstances=/* @__PURE__ */ new Set;_nestedSweepFrame=0;_adopter=null;reducedMotionMediaQuery=window.matchMedia(`(prefers-reduced-motion: reduce)`);isTouching;isIos;time=0;userData={};lastVelocity=0;velocity=0;direction=0;options;targetScroll;animatedScroll;animate=new a;emitter=new c;dimensions;virtualScroll;static get(e){return g.get(e)}constructor({wrapper:t=window,content:n=document.documentElement,eventsTarget:r=t,smoothWheel:i=!0,syncTouch:a=!1,syncTouchLerp:o=.075,touchInertiaExponent:c=1.7,duration:l,easing:u,lerp:d=.1,infinite:f=!1,orientation:p=`vertical`,gestureOrientation:_=p===`horizontal`?`both`:`vertical`,touchMultiplier:v=1,wheelMultiplier:y=1,autoResize:b=!0,prevent:x,virtualScroll:S,overscroll:C=!0,autoRaf:w=!1,anchors:T=!1,autoToggle:E=!1,allowNestedScroll:D=!1,__experimental__naiveDimensions:O=!1,naiveDimensions:k=O,stopInertiaOnNavigate:A=!1,respectReducedMotion:j=!0,smoothKeyboard:M=!1}={}){window.lenisVersion=e,window.lenis||(window.lenis={}),window.lenis.version=e,p===`horizontal`&&(window.lenis.horizontal=!0),a===!0&&(window.lenis.touch=!0),this.isIos=/(iPad|iPhone|iPod)/g.test(navigator.userAgent),t&&t!==document.documentElement||(t=window),typeof l==`number`&&typeof u!=`function`?u=h:typeof u==`function`&&typeof l!=`number`&&(l=1),this.options={wrapper:t,content:n,eventsTarget:r,smoothWheel:i,syncTouch:a,syncTouchLerp:o,touchInertiaExponent:c,duration:l,easing:u,lerp:d,infinite:f,gestureOrientation:_,orientation:p,touchMultiplier:v,wheelMultiplier:y,autoResize:b,prevent:x,virtualScroll:S,overscroll:C,autoRaf:w,anchors:T,autoToggle:E,allowNestedScroll:D,naiveDimensions:k,stopInertiaOnNavigate:A,respectReducedMotion:j,smoothKeyboard:M},this.dimensions=new s(t,n,{autoResize:b}),this.updateClassName(),this.targetScroll=this.animatedScroll=this.actualScroll,this.options.wrapper.addEventListener(`scroll`,this.onNativeScroll),this.options.wrapper.addEventListener(`scrollend`,this.onScrollEnd,{capture:!0}),(this.options.anchors||this.options.stopInertiaOnNavigate)&&this.options.wrapper.addEventListener(`click`,this.onClick),this.options.wrapper.addEventListener(`pointerdown`,this.onPointerDown),this.virtualScroll=new m(r,{touchMultiplier:v,wheelMultiplier:y}),this.virtualScroll.on(`scroll`,this.onVirtualScroll),this.options.smoothKeyboard&&(window.addEventListener(`keydown`,this.onKeyDown),window.addEventListener(`keydown`,this.onKeyDownCapture,{capture:!0}),window.addEventListener(`pointerdown`,this.onPress,{capture:!0})),this.options.autoToggle&&(this.checkOverflow(),this.rootElement.addEventListener(`transitionend`,this.onTransitionEnd)),g.set(this.rootElement,this)}destroy(){for(let e of this.nestedInstances)e.destroy();this.nestedInstances.clear(),g.get(this.rootElement)===this&&g.delete(this.rootElement),this.emitter.destroy(),this._resetVelocityTimeout!==null&&(clearTimeout(this._resetVelocityTimeout),this._resetVelocityTimeout=null),this.options.wrapper.removeEventListener(`scroll`,this.onNativeScroll),this.options.wrapper.removeEventListener(`scrollend`,this.onScrollEnd,{capture:!0}),this.options.wrapper.removeEventListener(`pointerdown`,this.onPointerDown),(this.options.anchors||this.options.stopInertiaOnNavigate)&&this.options.wrapper.removeEventListener(`click`,this.onClick),this.options.smoothKeyboard&&(window.removeEventListener(`keydown`,this.onKeyDown),window.removeEventListener(`keydown`,this.onKeyDownCapture,{capture:!0}),window.removeEventListener(`pointerdown`,this.onPress,{capture:!0})),this.options.autoToggle&&this.rootElement.removeEventListener(`transitionend`,this.onTransitionEnd),this.virtualScroll.destroy(),this.dimensions.destroy(),this.cleanUpClassName(),this._rafId&&cancelAnimationFrame(this._rafId)}on(e,t){return this.emitter.on(e,t)}off(e,t){return this.emitter.off(e,t)}onScrollEnd=e=>{e instanceof CustomEvent||(this.isScrolling===`smooth`||this.isScrolling===!1)&&e.stopPropagation()};dispatchScrollendEvent=()=>{this.options.wrapper.dispatchEvent(new CustomEvent(`scrollend`,{bubbles:this.options.wrapper===window,detail:{lenisScrollEnd:!0}}))};get overflow(){let e=this.isHorizontal?`overflow-x`:`overflow-y`;return getComputedStyle(this.rootElement)[e]}checkOverflow(){[`hidden`,`clip`].includes(this.overflow)?this.internalStop():this.internalStart()}onTransitionEnd=e=>{e.propertyName?.includes(`overflow`)&&e.target===this.rootElement&&this.checkOverflow()};setScroll(e){this.isHorizontal?this.options.wrapper.scrollTo({left:e,behavior:`instant`}):this.options.wrapper.scrollTo({top:e,behavior:`instant`})}onClick=e=>{let t=e.composedPath().flatMap(e=>{if(!(e instanceof HTMLAnchorElement&&e.href))return[];try{return[new URL(e.href)]}catch{return[]}}),n=new URL(window.location.href);if(this.options.anchors){let e=t.find(e=>n.host===e.host&&n.pathname===e.pathname&&e.hash);if(e){let t=typeof this.options.anchors==`object`&&this.options.anchors?this.options.anchors:void 0,{hash:n}=e,r=document.getElementById(n.slice(1))?n:n.replace(/(?:%[\da-f]{2})+/gi,e=>{try{return decodeURIComponent(e)}catch{return e}});this.scrollTo(r,t);return}}this.options.stopInertiaOnNavigate&&t.some(e=>n.host===e.host&&n.pathname!==e.pathname)&&this.internalReset()};onPointerDown=e=>{e.button===1&&this.internalReset()};onPress=e=>{e.target instanceof Node&&(this._pressedNode=new WeakRef(e.target))};onKeyDownCapture=()=>{window.removeEventListener(`keydown`,this.onKeyDown),window.addEventListener(`keydown`,this.onKeyDown)};onKeyDown=e=>{if(e.defaultPrevented||e.isComposing||e.ctrlKey||e.altKey||e.metaKey)return;let t=e.composedPath();if(u(t[0],e.key))return;let n=this._pressedNode?.deref();if(t[0]===document.body&&n?.isConnected){t=[];for(let e=n;e;e=e.parentNode??e.host??null)t.push(e)}if(!t.includes(this.rootElement)||this.prefersReducedMotion)return;let r=d(e,this.isHorizontal?this.dimensions.width:this.dimensions.height,this.options.infinite?i(this.targetScroll,this.limit):this.targetScroll,this.limit);r&&this.onVirtualScroll({...r,event:e},t)};isTouchOnSelectionHandle(e){let t=window.getSelection();if(!t||t.isCollapsed||t.rangeCount===0)return!1;let n=e.targetTouches[0]??e.changedTouches[0];if(!n)return!1;let r=t.getRangeAt(0).getClientRects();if(r.length===0)return!1;let i=r[0],a=r[r.length-1],o=Math.hypot(n.clientX-i.left,n.clientY-i.top)<=40,s=Math.hypot(n.clientX-a.right,n.clientY-a.bottom)<=40;return o||s}onVirtualScroll=(e,t=e.event.composedPath())=>{if(typeof this.options.virtualScroll==`function`&&this.options.virtualScroll(e)===!1)return;let{deltaX:n,deltaY:r,event:i}=e;if(this.emitter.emit(`virtual-scroll`,{deltaX:n,deltaY:r,event:i}),i.ctrlKey||i.lenisStopPropagation)return;let a=i.type.includes(`touch`),o=i.type.includes(`wheel`),s=i.type===`keydown`;if(a&&this.isIos&&(i.type===`touchstart`&&(this._isDraggingSelection=this.isTouchOnSelectionHandle(i)),this._isDraggingSelection)){i.type===`touchend`&&(this._isDraggingSelection=!1);return}this.isTouching=i.type===`touchstart`||i.type===`touchmove`;let c=n===0&&r===0;if(this.options.syncTouch&&a&&i.type===`touchstart`&&c&&!this.isStopped&&!this.isLocked){this.internalReset();return}let l=this.options.gestureOrientation===`vertical`&&r===0||this.options.gestureOrientation===`horizontal`&&n===0,u=this.options.allowNestedScroll===`smooth`;if(c||l&&!u)return;let d=Math.abs(n)>=Math.abs(r)?`horizontal`:`vertical`;if(this._adopter&&d!==(this.isHorizontal?`horizontal`:`vertical`))return;let f=t.slice(0,t.indexOf(this.rootElement)),p=this.options.prevent,m=e=>typeof p==`function`&&p?.(e)||e.hasAttribute?.(`data-lenis-prevent`)||d===`vertical`&&e.hasAttribute?.(`data-lenis-prevent-vertical`)||d===`horizontal`&&e.hasAttribute?.(`data-lenis-prevent-horizontal`)||a&&e.hasAttribute?.(`data-lenis-prevent-touch`)||o&&e.hasAttribute?.(`data-lenis-prevent-wheel`)||s&&e.hasAttribute?.(`data-lenis-prevent-keyboard`),h=f.find(e=>e instanceof HTMLElement&&(m(e)||(this.options.allowNestedScroll||s)&&this.hasNestedScroll(e,{deltaX:n,deltaY:r})));if(h){u&&(o&&this.options.smoothWheel||a&&this.options.syncTouch)&&!f.slice(f.indexOf(h)).some(e=>e instanceof HTMLElement&&m(e))&&this.isNestedAdoptable(h)&&this.adoptNestedScroller(h,e);return}if(l)return;let g=this.options.syncTouch&&a||this.options.smoothWheel&&o||s,_=!g&&i.type===`touchmove`&&!i.cancelable;if(this.isStopped||this.isLocked&&!_){i.cancelable&&i.preventDefault();return}if(!g){this.isScrolling=`native`,this.isLocked=!1,this.animate.stop(),this.settleNativeScrollLater(),i.lenisStopPropagation=!0;return}let v=r;this.options.gestureOrientation===`both`?v=Math.abs(r)>Math.abs(n)?r:n:this.options.gestureOrientation===`horizontal`&&(v=n),(!this.options.overscroll||this.options.infinite||this.options.wrapper!==window&&this.limit>0&&(this.animatedScroll>0&&this.animatedScroll<this.limit||this.animatedScroll===0&&(this._adopter?v:r)>0||this.animatedScroll===this.limit&&(this._adopter?v:r)<0))&&(i.lenisStopPropagation=!0),i.cancelable&&i.preventDefault();let y=a&&this.options.syncTouch,b=a&&i.type===`touchend`;b&&(v=Math.sign(v)*Math.abs(this.velocity)**this.options.touchInertiaExponent),this.scrollTo(this.targetScroll+v,{programmatic:!1,...y?{lerp:b?this.options.syncTouchLerp:1}:{lerp:this.options.lerp,duration:this.options.duration,easing:this.options.easing}})};resize(){this.sweepNestedInstances(),this.dimensions.resize(),this.animatedScroll=this.targetScroll=this.actualScroll,this.emit()}emit(){this.emitter.emit(`scroll`,this)}onNativeScroll=()=>{if(this._resetVelocityTimeout!==null&&(clearTimeout(this._resetVelocityTimeout),this._resetVelocityTimeout=null),this._preventNextNativeScrollEvent)this._preventNextNativeScrollEvent=!1;else if(this.isScrolling===!1||this.isScrolling===`native`){let e=this.animatedScroll;this.animatedScroll=this.targetScroll=this.actualScroll,this.lastVelocity=this.velocity,this.velocity=this.animatedScroll-e,this.direction=Math.sign(this.animatedScroll-e),this.isStopped||(this.isScrolling=`native`),this.emit(),this.settleNativeScrollLater()}};settleNativeScrollLater(){this._resetVelocityTimeout!==null&&clearTimeout(this._resetVelocityTimeout),this._resetVelocityTimeout=setTimeout(()=>{this._resetVelocityTimeout=null,this.isScrolling!==`smooth`&&(this.isScrolling!==!1||this.velocity!==0)&&(this.lastVelocity=this.velocity,this.velocity=0,this.isScrolling=!1,this.emit())},400)}internalReset(){this.isLocked=!1,this.isScrolling=!1,this.animatedScroll=this.targetScroll=this.actualScroll,this.lastVelocity=this.velocity=0,this.animate.stop()}reset(){this.internalReset(),this.emit()}start(){this.isStopped&&(this.options.autoToggle?this.rootElement.style.removeProperty(`overflow`):this.internalStart())}internalStart(){this.isStopped&&(this.internalReset(),this.isStopped=!1,this.emit())}stop(){this.isStopped||(this.options.autoToggle?this.rootElement.style.setProperty(`overflow`,`clip`):this.internalStop())}internalStop(){this.isStopped||(this.internalReset(),this.isStopped=!0,this.emit())}lock(){this._isManuallyLocked=!0,this.updateClassName()}unlock(){this._isManuallyLocked=!1,this._isLocked=!1,this.updateClassName()}raf=e=>{let t=this.time||e;if(this.time=e,this.animate.advance((e-t)*.001),this.nestedInstances.size>0){for(let n of this.nestedInstances)n.time=t,n.raf(e);++this._nestedSweepFrame>=60&&(this._nestedSweepFrame=0,this.sweepNestedInstances())}this.options.autoRaf&&(this._rafId=this.isAnimating?requestAnimationFrame(this.raf):null)};get isAnimating(){if(this.animate.isRunning)return!0;for(let e of this.nestedInstances)if(e.isAnimating)return!0;return!1}startRaf(){if(this._adopter)return this._adopter.startRaf();this.options.autoRaf&&this._rafId===null&&(this._rafId=requestAnimationFrame(e=>{this.time=e-1e3/60,this.raf(e)}))}scrollTo(e,{offset:n=0,immediate:r=!1,lock:i=!1,programmatic:a=!0,lerp:o=a?this.options.lerp:void 0,duration:s=a?this.options.duration:void 0,easing:c=a?this.options.easing:void 0,onStart:l,onComplete:u,force:d=!1,userData:f}={}){if(this.prefersReducedMotion&&(a?r=!0:(o=1,s=void 0,c=void 0)),(this.isStopped||this._isLocked)&&!d)return;let p=e,m=n;if(typeof p==`string`&&[`top`,`left`,`start`,`#`].includes(p))p=0;else if(typeof p==`string`&&[`bottom`,`right`,`end`].includes(p))p=this.limit;else{let e=null;if(typeof p==`string`?(e=p.startsWith(`#`)?document.getElementById(p.slice(1)):document.querySelector(p),e||(p===`#top`?p=0:console.warn(`Lenis: Target not found`,p))):p instanceof Element&&(e=p),e){if(this.options.wrapper!==window){let e=this.rootElement.getBoundingClientRect();m-=this.isHorizontal?e.left:e.top}let t=e.getBoundingClientRect(),n=getComputedStyle(e),r=this.isHorizontal?Number.parseFloat(n.scrollMarginLeft):Number.parseFloat(n.scrollMarginTop),i=getComputedStyle(this.rootElement),a=this.isHorizontal?Number.parseFloat(i.scrollPaddingLeft):Number.parseFloat(i.scrollPaddingTop);p=(this.isHorizontal?t.left:t.top)+this.animatedScroll-(Number.isNaN(r)?0:r)-(Number.isNaN(a)?0:a)}}if(typeof p==`number`){if(p+=m,this.options.infinite){if(a){this.targetScroll=this.animatedScroll=this.scroll;let e=p-this.animatedScroll;e>this.limit/2?p-=this.limit:e<-this.limit/2&&(p+=this.limit)}}else p=t(0,p,this.limit);p===this.targetScroll?(l?.(this),u?.(this)):(this.userData=f??{},r?(this.animatedScroll=this.targetScroll=p,this.setScroll(this.scroll),this.internalReset(),this.preventNextNativeScrollEvent(),this.emit(),u?.(this),this.userData={},requestAnimationFrame(()=>{this.dispatchScrollendEvent()})):(a||(this.targetScroll=p),typeof s==`number`&&typeof c!=`function`?c=h:typeof c==`function`&&typeof s!=`number`&&(s=1),this.animate.fromTo(this.animatedScroll,p,{duration:s,easing:c,lerp:o,onStart:()=>{i&&(this.isLocked=!0),this.isScrolling=`smooth`,l?.(this)},onUpdate:(e,t)=>{this.isScrolling=`smooth`,this.lastVelocity=this.velocity,this.velocity=e-this.animatedScroll,this.direction=Math.sign(this.velocity),this.animatedScroll=e,this.setScroll(this.scroll),a&&(this.targetScroll=e),t||this.emit(),t&&(this.internalReset(),this.emit(),u?.(this),this.userData={},requestAnimationFrame(()=>{this.dispatchScrollendEvent()}),this.preventNextNativeScrollEvent())}}),this.startRaf()))}}preventNextNativeScrollEvent(){this._preventNextNativeScrollEvent=!0,requestAnimationFrame(()=>{this._preventNextNativeScrollEvent=!1})}sweepNestedInstances(){for(let e of this.nestedInstances)e.rootElement.isConnected||(this.nestedInstances.delete(e),e.destroy())}isNestedAdoptable(e){return!(g.has(e)||e instanceof HTMLInputElement||e instanceof HTMLTextAreaElement||e instanceof HTMLSelectElement||e.isContentEditable)}adoptNestedScroller(e,t){let r=getComputedStyle(e),i=[`auto`,`overlay`,`scroll`].includes(r.overflowX)&&e.scrollWidth>e.clientWidth,a=[`auto`,`overlay`,`scroll`].includes(r.overflowY)&&e.scrollHeight>e.clientHeight,o=i&&!a?`horizontal`:`vertical`,s=window.lenis?.horizontal,c=new n({wrapper:e,content:e.firstElementChild??e,eventsTarget:e,orientation:o,gestureOrientation:o,smoothWheel:this.options.smoothWheel,syncTouch:this.options.syncTouch,syncTouchLerp:this.options.syncTouchLerp,touchInertiaExponent:this.options.touchInertiaExponent,duration:this.options.duration,easing:this.options.easing,lerp:this.options.lerp,touchMultiplier:this.options.touchMultiplier,wheelMultiplier:this.options.wheelMultiplier,autoResize:this.options.autoResize,prevent:this.options.prevent,overscroll:this.options.overscroll,allowNestedScroll:this.options.allowNestedScroll,naiveDimensions:this.options.naiveDimensions,respectReducedMotion:this.options.respectReducedMotion,smoothKeyboard:this.options.smoothKeyboard,infinite:!1,anchors:!1,autoToggle:!1,stopInertiaOnNavigate:!1,autoRaf:!1});c._adopter=this,window.lenis&&(window.lenis.horizontal=s),this.nestedInstances.add(c),t.event.type.includes(`touch`)&&(c.virtualScroll.touchStart.x=this.virtualScroll.touchStart.x,c.virtualScroll.touchStart.y=this.virtualScroll.touchStart.y,c.virtualScroll.lastDelta.x=this.virtualScroll.lastDelta.x,c.virtualScroll.lastDelta.y=this.virtualScroll.lastDelta.y),c.onVirtualScroll(t)}hasNestedScroll(e,{deltaX:t,deltaY:n}){let r=Date.now();e._lenis||={};let i=e._lenis,a,o,s,c,l,u,d,f,p,m;if(r-(i.time??0)>2e3){i.time=Date.now();let t=window.getComputedStyle(e);if(i.computedStyle=t,a=[`auto`,`overlay`,`scroll`].includes(t.overflowX),o=[`auto`,`overlay`,`scroll`].includes(t.overflowY),l=[`auto`].includes(t.overscrollBehaviorX),u=[`auto`].includes(t.overscrollBehaviorY),i.hasOverflowX=a,i.hasOverflowY=o,!(a||o))return!1;d=e.scrollWidth,f=e.scrollHeight,p=e.clientWidth,m=e.clientHeight,s=d>p,c=f>m,i.isScrollableX=s,i.isScrollableY=c,i.scrollWidth=d,i.scrollHeight=f,i.clientWidth=p,i.clientHeight=m,i.hasOverscrollBehaviorX=l,i.hasOverscrollBehaviorY=u}else s=i.isScrollableX,c=i.isScrollableY,a=i.hasOverflowX,o=i.hasOverflowY,d=i.scrollWidth,f=i.scrollHeight,p=i.clientWidth,m=i.clientHeight,l=i.hasOverscrollBehaviorX,u=i.hasOverscrollBehaviorY;if(!(a&&s||o&&c))return!1;let h=Math.abs(t)>=Math.abs(n)?`horizontal`:`vertical`,g,_,v,y,b,x;if(h===`horizontal`)g=Math.round(e.scrollLeft),_=d-p,v=t,y=a,b=s,x=l;else if(h===`vertical`)g=Math.round(e.scrollTop),_=f-m,v=n,y=o,b=c,x=u;else return!1;return!x&&(g>=_||g<=0)||(v>0?g<_:g>0)&&y&&b}get rootElement(){return this.options.wrapper===window?document.documentElement:this.options.wrapper}get limit(){return this.options.naiveDimensions?this.isHorizontal?this.rootElement.scrollWidth-this.rootElement.clientWidth:this.rootElement.scrollHeight-this.rootElement.clientHeight:this.dimensions.limit[this.isHorizontal?`x`:`y`]}get isHorizontal(){return this.options.orientation===`horizontal`}get actualScroll(){let e=this.options.wrapper;return this.isHorizontal?e.scrollX??e.scrollLeft:e.scrollY??e.scrollTop}get scroll(){return this.options.infinite?i(this.animatedScroll,this.limit):this.animatedScroll}get progress(){return this.limit===0?1:this.scroll/this.limit}get isScrolling(){return this._isScrolling}set isScrolling(e){this._isScrolling!==e&&(this._isScrolling=e,this.updateClassName())}get isStopped(){return this._isStopped}set isStopped(e){this._isStopped!==e&&(this._isStopped=e,this.updateClassName())}get isLocked(){return this._isLocked||this._isManuallyLocked}set isLocked(e){this._isLocked!==e&&(this._isLocked=e,this.updateClassName())}get isSmooth(){return this.isScrolling===`smooth`}get prefersReducedMotion(){return this.options.respectReducedMotion&&this.reducedMotionMediaQuery.matches}get className(){let e=`lenis`;return this.options.autoToggle&&(e+=` lenis-autoToggle`),this.isStopped&&(e+=` lenis-stopped`),this.isLocked&&(e+=` lenis-locked`),this.isScrolling&&(e+=` lenis-scrolling`),this.isScrolling===`smooth`&&(e+=` lenis-smooth`),e}updateClassName(){this.cleanUpClassName(),this.className.split(` `).forEach(e=>{this.rootElement.classList.add(e)})}cleanUpClassName(){for(let e of Array.from(this.rootElement.classList))(e===`lenis`||e.startsWith(`lenis-`))&&this.rootElement.classList.remove(e)}};globalThis.Lenis=_,globalThis.Lenis.prototype=_.prototype})();
+</script>
+<script>/* web-studio site kit v1 (19 Oct 2026). Behaviour ported from the Editorial Monochrome
+   reference page: theme toggle with a circular reveal, Lenis glide with the idle loop and the
+   "fresh" wake fix, goTo() with the top-bar offset, progress line, active nav, scroll reveals
+   with an 80ms stagger. Load it in <head> right after lenis.min.js (build_page.py does this).
+
+   Hooks (all optional):
+     [data-kit-theme]     button that flips light and dark
+     [data-kit-bar]       the fixed top bar; gets .is-scrolled after 8px
+     [data-kit-progress]  2px line inside the bar; scaled to read progress
+     [data-kit-nav] a     in-page links; the current one gets aria-current="true"
+     [data-reveal]        rises 18px and fades in once, when it enters
+     [data-stagger]       its children reveal one after another, 80ms apart
+     main[data-kit-glide] gets the sub-pixel glide transform (keep fixed elements outside it)
+   Options: set window.KIT = { themeVT:false, defaultTheme:'light', lerp:0.07, offset:84 }
+   before this script. Riso Poster uses themeVT:false (instant switch, no glass). */
+(function () {
+  var de = document.documentElement;
+  var cfg = { themeVT: true, defaultTheme: null, lerp: 0.07, offset: 84, key: 'theme' };
+  var o = window.KIT || {};
+  for (var k in o) cfg[k] = o[k];
+  var RM = matchMedia('(prefers-reduced-motion: reduce)');
+  var DARK = matchMedia('(prefers-color-scheme: dark)');
+
+  function load(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function save(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+
+  /* Theme goes on before first paint, so there is no flash. */
+  var saved = load(cfg.key);
+  if (saved === 'light' || saved === 'dark') de.setAttribute('data-theme', saved);
+  else if (cfg.defaultTheme) de.setAttribute('data-theme', cfg.defaultTheme);
+  de.classList.add('kit-js');
+
+  function current() { return de.getAttribute('data-theme') || (DARK.matches ? 'dark' : 'light'); }
+
+  function vt(kind, fn) {
+    if (!document.startViewTransition || RM.matches || document.hidden) { fn(); return; }
+    de.classList.add('vt-' + kind);
+    var t = document.startViewTransition(fn);
+    t.finished.finally(function () { de.classList.remove('vt-' + kind); });
+  }
+
+  function labelThemeButtons() {
+    var d = current() === 'dark';
+    document.querySelectorAll('[data-kit-theme]').forEach(function (b) {
+      b.setAttribute('aria-label', d ? 'Switch to light theme' : 'Switch to dark theme');
+      b.setAttribute('aria-pressed', d ? 'true' : 'false');
+    });
+  }
+
+  function toggleTheme(btn) {
+    var next = current() === 'dark' ? 'light' : 'dark';
+    var apply = function () { de.setAttribute('data-theme', next); save(cfg.key, next); labelThemeButtons(); };
+    if (!cfg.themeVT) { apply(); return; }
+    var r = btn.getBoundingClientRect();
+    de.style.setProperty('--vx', (r.left + r.width / 2) + 'px');
+    de.style.setProperty('--vy', (r.top + r.height / 2) + 'px');
+    vt('theme', apply);
+  }
+
+  /* Lenis: the loop runs only while a glide is moving and sleeps after three still frames.
+     wake() sets fresh so the first frame after a pause is one ordinary 60 Hz step. */
+  var lenis = null, loopOn = false, idle = 0, fresh = false, MAIN = null;
+  /* The glide layer lives only while the page visibly moves: a smooth scroll with more than
+     half a pixel left to travel. Lenis eases out for about a second after the motion looks
+     done, and a native scroll or an instant jump can leave isScrolling set; holding the
+     will-change layer through either kept every word soft (no ClearType) on Windows
+     (measured 9 Nov 2026: 454 of 829 text runs on PeerLens). */
+  function glide() {
+    if (!MAIN || !lenis) return;
+    var on = lenis.isScrolling === 'smooth' && Math.abs(lenis.targetScroll - lenis.animatedScroll) > 0.5;
+    var d = window.scrollY - lenis.animatedScroll;
+    de.classList.toggle('kit-gliding', on);
+    MAIN.style.transform = on && Math.abs(d) > 0.004 ? 'translate3d(0,' + d.toFixed(3) + 'px,0)' : '';
+  }
+  function loop(t) {
+    if (!lenis) { loopOn = false; return; }
+    if (fresh) { lenis.time = t - 1000 / 60; fresh = false; }
+    lenis.raf(t);
+    glide();
+    if (lenis.isScrolling) idle = 0; else idle++;
+    if (idle < 3) requestAnimationFrame(loop);
+    else { loopOn = false; if (MAIN) MAIN.style.transform = ''; de.classList.remove('kit-gliding'); }
+  }
+  function wake() { if (!loopOn && lenis) { loopOn = true; idle = 0; fresh = true; requestAnimationFrame(loop); } }
+
+  function initSmooth() {
+    if (RM.matches || typeof window.Lenis === 'undefined') return;
+    lenis = new window.Lenis({ lerp: cfg.lerp, wheelMultiplier: 1, smoothWheel: true, syncTouch: false, autoRaf: false, anchors: false });
+    lenis.on('virtual-scroll', wake);
+    /* A transform on main breaks ScrollTrigger's pinning, so GSAP scroll pages skip the glide. */
+    MAIN = window.ScrollTrigger ? null : document.querySelector('main[data-kit-glide]');
+    if (MAIN) lenis.on('scroll', glide);
+    if (window.ScrollTrigger) lenis.on('scroll', window.ScrollTrigger.update);
+    de.classList.add('kit-smooth');
+  }
+
+  function goTo(el, instant) {
+    var y = el === 'top' ? 0 : Math.max(0, el.getBoundingClientRect().top + window.scrollY - cfg.offset);
+    if (lenis) { wake(); lenis.scrollTo(y, { immediate: !!instant, duration: 1.1, easing: function (t) { return 1 - Math.pow(1 - t, 4); } }); }
+    else window.scrollTo({ top: y, behavior: instant || RM.matches ? 'auto' : 'smooth' });
+    if (el !== 'top') {
+      if (!el.hasAttribute('tabindex')) el.setAttribute('tabindex', '-1');
+      el.focus({ preventScroll: true });
+    }
+  }
+
+  function initLinks() {
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a[href^="#"]');
+      if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey) return;
+      var id = a.getAttribute('href').slice(1);
+      var el = id ? document.getElementById(id) : 'top';
+      if (!el) return;
+      e.preventDefault();
+      goTo(el);
+      try { history.replaceState(null, '', id ? '#' + id : location.pathname + location.search); } catch (err) {}
+    });
+  }
+
+  /* One scroll handler, batched into a frame: bar state, progress, active nav. */
+  var bar, prog, navLinks = [], targets = [], ticking = false;
+  function tick() {
+    ticking = false;
+    var y = window.scrollY, max = document.documentElement.scrollHeight - window.innerHeight;
+    if (bar) bar.classList.toggle('is-scrolled', y > 8);
+    if (prog) prog.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, y / max) : 0).toFixed(4) + ')';
+    if (targets.length) {
+      var line = cfg.offset + window.innerHeight * 0.3, on = -1;
+      for (var i = 0; i < targets.length; i++) if (targets[i].getBoundingClientRect().top <= line) on = i;
+      if (y >= max - 2) on = targets.length - 1;
+      navLinks.forEach(function (a, i) { if (i === on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+    }
+  }
+  function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(tick); } }
+
+  function initScroll() {
+    bar = document.querySelector('[data-kit-bar]');
+    prog = document.querySelector('[data-kit-progress]');
+    document.querySelectorAll('[data-kit-nav] a[href^="#"]').forEach(function (a) {
+      var t = document.getElementById(a.getAttribute('href').slice(1));
+      if (t) { navLinks.push(a); targets.push(t); }
+    });
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
+    tick();
+  }
+
+  /* Reveals. Hidden state lives in CSS under html.kit-js, so the page reads fine without JS.
+     Items already on screen at load animate in at once (the hero stagger); the rest wait for
+     the observer. After the reveal ends, .kit-done hands transform back to hover rules. */
+  function initReveal() {
+    document.querySelectorAll('[data-stagger]').forEach(function (p) {
+      Array.prototype.forEach.call(p.children, function (c, i) {
+        if (!c.hasAttribute('data-reveal')) c.setAttribute('data-reveal', '');
+        c.style.setProperty('--kit-d', (i * 80) + 'ms');
+      });
+    });
+    /* .reveal is the class Riso Poster and Editorial Monochrome style themselves. */
+    var els = Array.prototype.slice.call(document.querySelectorAll('[data-reveal], .reveal'));
+    if (RM.matches || !('IntersectionObserver' in window)) { els.forEach(function (el) { el.classList.add('in', 'kit-done'); }); return; }
+    function show(el) {
+      el.classList.add('in');
+      var d = parseFloat(getComputedStyle(el).getPropertyValue('--kit-d')) || 0;
+      setTimeout(function () { el.classList.add('kit-done'); }, d + 800);
+    }
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (en) { if (en.isIntersecting) { show(en.target); io.unobserve(en.target); } });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    var fold = window.innerHeight * 0.92;
+    requestAnimationFrame(function () { requestAnimationFrame(function () {
+      els.forEach(function (el) { if (el.getBoundingClientRect().top < fold) show(el); else io.observe(el); });
+    }); });
+  }
+
+  function init() {
+    try {
+      labelThemeButtons();
+      document.querySelectorAll('[data-kit-theme]').forEach(function (b) {
+        b.addEventListener('click', function () { toggleTheme(b); });
+      });
+      DARK.addEventListener('change', labelThemeButtons);
+      initSmooth();
+      initLinks();
+      initScroll();
+      initReveal();
+      if (location.hash) { var h = document.getElementById(location.hash.slice(1)); if (h) setTimeout(function () { goTo(h, true); }, 0); }
+    } catch (err) {
+      de.classList.remove('kit-js');
+      if (window.console) console.error('site kit:', err);
+    }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+
+  window.kit = { goTo: goTo, toggleTheme: toggleTheme, get lenis() { return lenis; } };
+})();
 </script>
 </head>
 <body>
-<div class="amb" aria-hidden="true"></div>
-<a class="skip" href="#main">Skip to content</a>
-
-<header class="top" id="top">
-  <a class="logo" href="#hero" data-go aria-label="Bahniman Talukdar, back to top">
-    <i aria-hidden="true">b</i><span translate="no">Bahniman Talukdar</span>
-  </a>
-  <nav class="nav" aria-label="Sections">
-    <a href="#play" data-go>Play</a>
-    <a href="#work" data-go>Work</a>
-    <a href="#studies" data-go>Cases</a>
-    <a href="#lab" data-go>Lab</a>
-    <a href="#record" data-go>Record</a>
-    <a href="#ask" data-go>Ask</a>
-    <a href="#contact" data-go>Contact</a>
-  </nav>
-  <div class="top-end">
-    <a class="pill hide-sm" href="mailto:bahniman30@gmail.com">Email me</a>
-    <button class="cb menu-btn" id="menuBtn" type="button" aria-label="Open section menu" aria-expanded="false" aria-controls="mnav">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-    </button>
-    <button class="cb" id="theme" type="button" aria-label="Switch colour theme">
-      <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
-      <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
-    </button>
-  </div>
-  <span id="prog" aria-hidden="true"></span>
-  <nav class="mnav" id="mnav" aria-label="Sections" hidden>
-    <a href="#play" data-go>Play</a><a href="#work" data-go>Work</a><a href="#studies" data-go>Case studies</a><a href="#lab" data-go>Lab</a><a href="#record" data-go>Record</a><a href="#ask" data-go>Ask</a><a href="#contact" data-go>Contact</a>
-  </nav>
+<a class="skip" href="#town">Skip to the page</a>
+<header class="top kit-top" data-kit-bar data-kit-crisp>
+  <a class="name" href="#town">Bahniman Talukdar</a>
+  <nav aria-label="Sections" id="nav"><a href="#door">Work</a><a href="#yours">Try yours</a><a href="#about">About</a><a href="#hello">Contact</a></nav>
+  <button class="menu" type="button" id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+  <button class="snd" type="button" id="snd" aria-pressed="false" aria-label="Turn sound on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.500v5h3.600L12.500 19V5L7.600 9.500H4Z"/><path class="on" d="M16 9a4.200 4.200 0 0 1 0 6M18.600 6.300a8 8 0 0 1 0 11.400"/><path class="off" d="m16.500 9.500 5 5M21.500 9.500l-5 5"/></svg></button>
+  <button class="theme" type="button" data-kit-theme aria-label="Switch theme">
+    <svg class="kit-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg>
+    <svg class="kit-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></svg>
+  </button>
+  <i class="kit-progress" data-kit-progress></i>
 </header>
 
-<main id="main">
+<div class="stage" id="stage">
+  <canvas id="c" aria-hidden="true"></canvas>
+  <div id="labels" aria-hidden="true"></div>
+  <div class="diary" id="diary" hidden>
+    <div class="dh"><div><strong id="dn"></strong><span id="dj"></span></div><button type="button" id="dx" aria-label="Back to the town"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <ol id="dl"></ol>
+    <button type="button" class="b" id="dnext">Meet someone else</button>
+  </div>
+</div>
 
-<!-- ============ HERO ============ -->
-<section class="hero wrap" id="hero">
-  <div class="poster">
-    <p class="kick h-in">45 months building enterprise HR software · now at XLRI Jamshedpur</p>
-    <h1 class="big h-in"><span class="a">Spec it.</span> <span class="b">Ship it.</span> <span class="c">then find out what it broke.</span></h1>
-    <p class="dek h-in">I spent 45 months at Darwinbox working with engineering, QA and consultants on clear product specs and release reviews. Civil engineering at NIT Silchar before that; the PGDM in General Management at XLRI Jamshedpur now.</p>
-    <div class="cta h-in">
-      <a class="btn pri" href="#studies" data-go>Read the case studies
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
-      <a class="btn" href="#play" data-go>Play the games</a>
-      <a class="btn" href="https://www.linkedin.com/in/bahniman-talukdar-ab97a416a" target="_blank" rel="noopener">LinkedIn</a>
+<main>
+  <section class="step hero" id="town" data-step="town">
+    <h1>I fix work that gets lost between people</h1>
+    <p class="who">I'm at XLRI Jamshedpur now, after 45 months working on HR software at Darwinbox.</p>
+    <p class="lead">Approvals, handovers and records go missing where one person passes them to the next. I find those spots, fix the setup you already have, and build only what's missing.</p>
+    <svg id="score" class="score" viewBox="0 0 540 88" aria-hidden="true"><g id="ns"></g><path id="head" d="M0 2v84"/></svg>
+    <p class="count" id="count">The town is waking up.</p>
+    <div class="row" id="hearrow"><button type="button" class="b main" id="listen">Listen to the town</button><button type="button" class="b" id="fix" aria-pressed="false">Fix the handovers</button></div>
+    <p id="fixnote">Each note is one request in this made-up town. Someone asks, someone says yes, someone writes it down. When a slip gets lost on the way, its note goes missing. I'm the one in red.</p>
+    <p class="small" id="townline"><span id="townno">One of ten million towns.</span> <button type="button" class="lk" id="again">Make another</button> <button type="button" class="lk" id="share">Copy its link</button> <button type="button" class="lk" id="meet">Follow someone</button></p>
+  </section>
+
+  <section class="step" id="door" data-stagger data-step="corridor">
+    <h2>Features people needed and walked past</h2>
+    <p>At Darwinbox, which makes HR software, some features had low use. The easy answer was that clients didn't want them. I followed the paths people took: they started the right task and never reached the feature.</p>
+    <p>So we renamed settings, added help text and moved things to where people looked, before building any replacement. Use of those settings went up.</p>
+    <p>Try it. Which name goes on the door?</p>
+    <div class="opts" role="group" aria-label="Name on the door" id="lab">
+      <button type="button" class="o" aria-pressed="true" data-v="0">Auto-trigger ONB workflow on DOJ</button>
+      <button type="button" class="o" aria-pressed="false" data-v="1">Automate onboarding</button>
+      <button type="button" class="o" aria-pressed="false" data-v="2">Send onboarding emails</button>
+      <button type="button" class="o" aria-pressed="false" data-v="3">Start onboarding tasks on the joining date</button>
     </div>
-    <a class="proof h-in" href="#studies" data-go><span class="kick sm">Case study 01 · Product analytics</span><b>Low adoption that pointed to a findability problem</b><span class="go">Read it &rarr;</span></a>
-  </div>
-  <div class="hero-cards">
-    <span class="sticker h-in" aria-hidden="true">2<br>games<br>inside</span>
-    <button type="button" class="hcard one h-in" data-play="edge"><span class="kick sm">Game 01 · 6 rounds</span><b>Spot the edge cases</b><span class="hp">A small feature request walks in. Find everything it quietly breaks before the clock hits zero.</span><span class="go">Play &rarr;</span></button>
-    <button type="button" class="hcard two h-in" data-play="label"><span class="kick sm">Game 02 · 6 rounds</span><b>Name the setting</b><span class="hp">"Auto-trigger ONB workflow on DOJ." Pick the label a first-week HR admin would understand.</span><span class="go">Play &rarr;</span></button>
-  </div>
-  <aside class="glance h-in" aria-label="At a glance">
-    <dl class="glance-facts">
-      <div><dt><span data-count="45">45</span></dt><dd>months at Darwinbox, Core HRMS</dd></div>
-      <div><dt><span data-count="200">200</span>+</dt><dd>product specs and edge-case documents owned</dd></div>
-      <div><dt><span data-count="700">700</span>+</dt><dd>features tagged in Pendo</dd></div>
-      <div><dt>Top 3</dt><dd>ReEnvision 5.0, with Realium</dd></div>
-    </dl>
-    <ul class="glance-rows">
-      <li><span class="mono">Now</span><div><b>PGDM, General Management</b><small>XLRI Jamshedpur · 2026 to 2027</small></div></li>
-      <li><span class="mono">Before</span><div><b>Senior Product Analyst</b><small>Darwinbox · Jul 2022 to Mar 2026</small></div></li>
-      <li><span class="mono">Degree</span><div><b>B.Tech, Civil Engineering</b><small>NIT Silchar · CGPA 8.99</small></div></li>
-      <li><span class="mono">Aiming for</span><div><b>Product management, product analytics, technology consulting</b></div></li>
+    <p id="laba" class="ans"></p>
+    <p class="small">I worked on the core HR product for 45 months, from 2022 to 2026, the last year as Senior Product Analyst. The four names are examples I wrote for this page, and the crowd is acting.</p>
+  </section>
+
+  <section class="step" id="exam" data-stagger data-step="exam">
+    <h2>A mark says how much, and rarely why</h2>
+    <p>My batch has 117 students. When a marked paper comes back, the number is easy to read. What went wrong is harder to see, and that's the part you can study from.</p>
+    <p>I wanted to know how often people were left guessing, so I asked.</p>
+  </section>
+
+  <section class="step" id="asked" data-stagger data-step="sort">
+    <h2>I asked thirteen of them</h2>
+    <div class="opts" role="group" aria-label="Question" id="q">
+      <button type="button" class="o" aria-pressed="true" data-v="0">Did you know where you lost marks?</button>
+      <button type="button" class="o" aria-pressed="false" data-v="1">What came of asking for a re-check?</button>
+      <button type="button" class="o" aria-pressed="false" data-v="2">What one change would help most?</button>
+    </div>
+    <ul class="res" id="res" aria-label="Answers"></ul>
+    <p id="qa"></p>
+    <p class="small">The form was anonymous. Each figure stands for one answer, not for a real classmate.</p>
+  </section>
+
+  <section class="step" id="talk" data-stagger data-step="talk">
+    <h2>I showed it to a teacher and changed five things</h2>
+    <p>I built a review page where the professor leaves one note per question, and showed it to a faculty member. Two features I liked were wrong.</p>
+    <div class="opts two" role="group" aria-label="Version" id="ver">
+      <button type="button" class="o" aria-pressed="true" data-v="1">Before the talk</button>
+      <button type="button" class="o" aria-pressed="false" data-v="2">After it</button>
+    </div>
+    <div class="shots" id="shots"></div>
+    <ul class="chg" id="chg"></ul>
+    <p>I kept one thing: students can still ask for a re-check, because software can't tell when a marker has skipped a page.</p>
+    <p class="small">My own course project, October 2026, on sample data. I wrote the specification and AI tools built both versions. Students haven't tried the second one yet.</p>
+    <p class="links"><a href="https://exam-review-prototype.lovable.app">Open the prototype</a><button type="button" class="lk" id="big">See this screen larger</button></p>
+  </section>
+
+  <section class="step" id="mess" data-stagger data-step="mess">
+    <h2>Who should pick what the mess cooks?</h2>
+    <p>In Platewise, hostel students rate each meal. Once a week it offers one menu swap at no extra cost, students vote, and the committee decides.</p>
+    <p>I tested it on twelve made-up weeks, with students whose tastes I had set. A green table is a week where every taste group would have said yes to the swap.</p>
+    <div class="opts two" role="group" aria-label="Who picks the swap" id="who">
+      <button type="button" class="o" aria-pressed="true" data-v="ai">The AI<span>8 of 12</span></button>
+      <button type="button" class="o" aria-pressed="false" data-v="rule">A plain rule<span>8 of 12</span></button>
+      <button type="button" class="o" aria-pressed="false" data-v="popular">The most popular swap<span>5 of 12</span></button>
+      <button type="button" class="o" aria-pressed="false" data-v="random">A random swap<span>1 of 12</span></button>
+    </div>
+    <p id="whoa" class="ans"></p>
+    <p class="small">Team of five, December 2026. I wrote the product brief and built the app with AI coding tools. It's live, and its votes so far are simulated.</p>
+    <p class="links"><a href="https://platewise-xlri.lovable.app">Try it as a guest</a></p>
+  </section>
+
+  <section class="step" id="club" data-stagger data-step="club">
+    <h2>Promises that leave with last year's team</h2>
+    <p>When a student club changes hands, its open promises are scattered across old mail and files. The next team finds out when someone complains.</p>
+    <div class="opts two" role="group" aria-label="How the team leaves" id="hand">
+      <button type="button" class="o" aria-pressed="true" data-v="0">They just leave</button>
+      <button type="button" class="o" aria-pressed="false" data-v="1">They hand over first</button>
+    </div>
+    <p>Heir reads the club's mail and files, keeps one list of what's still owed, and drafts the emails. A member approves each one before it goes.</p>
+    <p>I've been on the leaving side too. The handover notes I wrote at Darwinbox were later used to train its AI assistant.</p>
+    <p class="small">Top 3 in the Manakriti 3.0 agent challenge, with a team of five. We tested it on a mock club with 15 open items hidden in its files.</p>
+    <p class="links"><a href="https://ferventclav.github.io/heir/">See Heir</a></p>
+  </section>
+
+  <section class="step tool" id="yours" data-stagger data-step="yours">
+    <h2>Now send ten thousand of yours</h2>
+    <div class="opts four" role="group" aria-label="Start from an example" id="pre">
+      <button type="button" class="o" data-v="leave" aria-pressed="true">Leave requests</button>
+      <button type="button" class="o" data-v="buy" aria-pressed="false">Purchases</button>
+      <button type="button" class="o" data-v="comp" aria-pressed="false">Complaints</button>
+      <button type="button" class="o" data-v="hand" aria-pressed="false">Committee handover</button>
+    </div>
+    <p class="sent"><input id="f-thing" aria-label="What gets passed on" maxlength="30"> go from <input id="f-from" aria-label="Who asks" maxlength="30"> to <input id="f-to" aria-label="Who decides" maxlength="30"> by <span class="nw"><select id="f-via" aria-label="How it is sent"><option value="chat">WhatsApp</option><option value="mail">email</option><option value="paper">paper form</option><option value="call">phone call</option><option value="form">online form</option><option value="note">handover note</option></select>,</span> and <input id="f-keep" aria-label="Who keeps the record" maxlength="30"> keeps the record in <span class="nw"><select id="f-store" aria-label="Where the record is kept"><option value="sheet">a spreadsheet</option><option value="reg">a register</option><option value="app">an app</option><option value="head">their head</option></select>.</span></p>
+    <p>Each person is one request, and there are seven questions on the way. Say an open question stops 1 in 10. Guess first.</p>
+    <div class="bet"><label for="bet"><b id="betn">8,000</b> <span id="bett">of 10,000 leave requests will get through</span></label><input type="range" id="bet" min="0" max="10000" step="100" value="8000"></div>
+    <button type="button" class="b main" id="go">Send them off</button>
+    <p id="tline" class="ans" aria-live="polite"></p>
+    <div id="after" class="after" hidden>
+    <p>Tick a question you can already answer. The people stuck there get up and walk on.</p>
+    <ul class="qs" id="qs"></ul>
+    <div class="rate"><span id="rl">An open question stops</span><div class="opts three" role="group" aria-labelledby="rl" id="rate"><button type="button" class="o" data-v="0.05" aria-pressed="false">1 in 20</button><button type="button" class="o" data-v="0.1" aria-pressed="true">1 in 10</button><button type="button" class="o" data-v="0.2" aria-pressed="false">1 in 5</button></div></div>
+    <p id="verdict" class="ans"></p>
+    <div class="row"><button type="button" class="b main" id="copy">Copy the open questions</button><a class="b" id="send" href="mailto:bahniman30@gmail.com">Email them to me</a></div>
+    <p class="small">The odds are yours to set. I haven't measured them. Tap anyone in the crowd to see what happened to their request. What you type stays here unless you send the email yourself.</p>
+    </div>
+  </section>
+
+  <section class="step" id="xlri" data-stagger data-step="learned">
+    <h2>Four things from class I keep using</h2>
+    <div class="acc" id="met">
+      <div><button type="button" class="o" aria-pressed="true" data-v="ask">Ask before you design</button><p><b>Design thinking.</b> Two features of the exam page looked right to me on screen. One conversation turned both around.</p></div>
+      <div><button type="button" class="o" aria-pressed="false" data-v="fence">Split the rules from the goals</button><p><b>Operations research.</b> In Platewise, cost, diet and kitchen limits are the fence. Inside it, the search is for the swap the least happy group can live with.</p></div>
+      <div><button type="button" class="o" aria-pressed="false" data-v="desks">Find the one desk everything waits for</button><p><b>Operations management.</b> Speeding up the other desks changes nothing. So my first question about any approval is who decides when that person is away.</p></div>
+      <div><button type="button" class="o" aria-pressed="false" data-v="robot">Let AI suggest and people decide</button><p><b>Managing people in algorithmic organisations.</b> Platewise's agent can't change the menu, and Heir can't send an email by itself.</p></div>
+    </div>
+  </section>
+
+  <section class="step" id="other" data-stagger data-step="market">
+    <h2>Other work, and how far it got</h2>
+    <ul class="list" id="list">
+      <li data-k="0"><a href="https://ferventclav.github.io/heir/">Heir</a><span>Carries a club's promises to the next committee. Top 3, Manakriti 3.0 agent challenge.</span></li>
+      <li data-k="1"><a href="https://ferventclav.github.io/realium/">Realium</a><span>A design for road contractors who wait months to be paid. Once an engineer signs off the work, a bank could pay part of the bill the next day. 3rd of 15 in ReEnvision 5.0, team of five, tried on one worked example.</span></li>
+      <li data-k="2"><b>Aster DM case</b><span>We checked every figure in an IPO-readiness deck against its source and made eight corrections before the panel. Top 3 of 20 teams.</span></li>
+      <li data-k="3"><a href="https://github.com/ferventclav/safe-toolbox">Safe Toolbox</a><span>Updates the apps on a Windows laptop. It leaves the risky updates out and says why. Open source, and I run it on my own.</span></li>
+      <li data-k="4"><b>PeerLens</b><span>A course prototype for fairer peer ratings in group work. No real group has used it yet.</span></li>
     </ul>
-  </aside>
-</section>
+  </section>
 
-<!-- ============ PLAY ============ -->
-<section class="arcade" id="play" aria-labelledby="play-h">
-  <div class="wrap">
-    <header class="arc-head reveal">
-      <p class="kick"><span class="n">Play</span>Two calls from my work</p>
-      <h2 id="play-h">Make the calls I made, <em>then see mine.</em></h2>
-      <p class="lede">At Darwinbox almost every change raised two questions: what will this break, and will the people using it understand it. Each game puts you in front of six of those decisions, then shows the reasoning I would have used.</p>
-    </header>
+  <section class="step" id="about" data-stagger data-step="life">
+    <h2>How I got here</h2>
+    <p>I'm from Guwahati, in a family of civil engineers. I studied it too, at NIT Silchar, and came second in a model-making contest there in 2018. This page is a model too.</p>
+    <p>Then came 45 months at Darwinbox. I looked after the product's wording in about ten languages, most of which I can't read, so native speakers always had the last word.</p>
+    <p>Now I'm at XLRI Jamshedpur for the PGDM in General Management.</p>
+    <p class="links"><a href="https://ferventclav.github.io/work/">Full work history</a></p>
+  </section>
 
-    <div class="arc-pick" id="arcPick">
-      <article class="cab reveal">
-        <button type="button" class="cab-art" data-play="edge" aria-label="Play Spot the edge cases"><svg viewBox="0 0 480 280" class="art" aria-hidden="true"><defs><pattern id="htE" width="9" height="9" patternUnits="userSpaceOnUse"><circle class="htd" cx="2.5" cy="2.5" r="1.5"/></pattern></defs><circle cx="240" cy="146" r="96" fill="url(#htE)" class="ht"/><line class="cn c" x1="240" y1="146" x2="128" y2="70.0"/><line class="cn m" x1="240" y1="146" x2="128" y2="146.0"/><line class="cn x" x1="240" y1="146" x2="128" y2="222.0"/><line class="cn c" x1="240" y1="146" x2="352" y2="70.0"/><line class="cn c" x1="240" y1="146" x2="352" y2="146.0"/><line class="cn m" x1="240" y1="146" x2="352" y2="222.0"/><g class="tl c" transform="rotate(-3 76.0 70.0)"><rect class="tls" x="28" y="56" width="104" height="36" rx="4"/><rect class="tlb" x="24" y="52" width="104" height="36" rx="4"/><text class="tlt" x="76.0" y="74.0">EMAILS</text></g><g class="tl m" transform="rotate(2 76.0 146.0)"><rect class="tls" x="28" y="132" width="104" height="36" rx="4"/><rect class="tlb" x="24" y="128" width="104" height="36" rx="4"/><text class="tlt" x="76.0" y="150.0">IMPORTS</text></g><g class="tl x" transform="rotate(-1.5 76.0 222.0)"><rect class="tls" x="28" y="208" width="104" height="36" rx="4"/><rect class="tlb" x="24" y="204" width="104" height="36" rx="4"/><text class="tlt" x="76.0" y="226.0">ROSTERS</text></g><g class="tl c" transform="rotate(2.5 404.0 70.0)"><rect class="tls" x="356" y="56" width="104" height="36" rx="4"/><rect class="tlb" x="352" y="52" width="104" height="36" rx="4"/><text class="tlt" x="404.0" y="74.0">PAYSLIPS</text></g><g class="tl c" transform="rotate(-2 404.0 146.0)"><rect class="tls" x="356" y="132" width="104" height="36" rx="4"/><rect class="tlb" x="352" y="128" width="104" height="36" rx="4"/><text class="tlt" x="404.0" y="150.0">AUDIT LOG</text></g><g class="tl m" transform="rotate(1.5 404.0 222.0)"><rect class="tls" x="356" y="208" width="104" height="36" rx="4"/><rect class="tlb" x="352" y="204" width="104" height="36" rx="4"/><text class="tlt" x="404.0" y="226.0">REPORTS</text></g><g class="ch"><circle class="chs" cx="244" cy="150" r="36"/><circle class="chb" cx="240" cy="146" r="36"/><text class="cht" x="240" y="150">CHANGE</text></g><g class="tm" transform="rotate(-4 240 34)"><rect class="tms" x="208" y="24" width="68" height="26" rx="13"/><rect class="tmb" x="204" y="20" width="68" height="26" rx="13"/><text class="tmt" x="238" y="38">0:42</text></g></svg></button>
-        <div class="cab-body">
-          <p class="kick sm">Game 1 · 6 rounds · 60 seconds each</p>
-          <h3>Spot the edge cases</h3>
-          <p>A feature request lands and it sounds small. Find everything it breaks before the clock runs out, then see what you missed and why.</p>
-          <div class="cab-foot"><button type="button" class="btn pri" data-play="edge">Play</button><span class="best-score" id="bestEdge"></span></div>
-        </div>
-      </article>
-      <article class="cab reveal">
-        <button type="button" class="cab-art" data-play="label" aria-label="Play Name the setting"><svg viewBox="0 0 480 280" class="art" aria-hidden="true">
-  <rect class="w" x="36" y="26" width="408" height="228" rx="14"/>
-  <circle class="wd" cx="56" cy="44" r="4"/><circle class="wd" cx="70" cy="44" r="4"/><circle class="wd" cx="84" cy="44" r="4"/>
-  <line class="wl" x1="36" y1="62" x2="444" y2="62"/><line class="wl" x1="128" y1="62" x2="128" y2="254"/>
-  <rect class="sb" x="52" y="80" width="56" height="7" rx="3"/><rect class="sb" x="52" y="100" width="44" height="7" rx="3"/><rect class="sb on" x="52" y="120" width="60" height="7" rx="3"/><rect class="sb" x="52" y="140" width="40" height="7" rx="3"/><rect class="sb" x="52" y="160" width="50" height="7" rx="3"/>
-  <rect class="row" x="144" y="78" width="284" height="36" rx="8"/><rect class="sb" x="158" y="93" width="120" height="7" rx="3"/><rect class="tg" x="392" y="88" width="24" height="15" rx="7.5"/>
-  <text class="old" x="158" y="140">Auto-trigger ONB workflow on DOJ</text><line class="strike" x1="156" y1="136" x2="352" y2="136"/>
-  <path class="arrow" d="M170 150 v14 m-5 -5 l5 5 l5 -5"/>
-  <rect class="row new" x="144" y="172" width="284" height="40" rx="8"/><text class="nw" x="158" y="196">Start onboarding on the joining date</text><rect class="caret" x="386" y="185" width="2" height="15"/>
-  <rect class="tg on" x="392" y="184" width="24" height="15" rx="7.5"/><circle class="knob" cx="408" cy="191.5" r="5"/>
-  <rect class="sb" x="144" y="226" width="150" height="7" rx="3"/>
-</svg></button>
-        <div class="cab-body">
-          <p class="kick sm">Game 2 · 6 rounds · about 3 minutes</p>
-          <h3>Name the setting</h3>
-          <p>A new HR admin has to find the right switch in their first week. Pick the label they would understand without asking anyone.</p>
-          <div class="cab-foot"><button type="button" class="btn pri" data-play="label">Play</button><span class="best-score" id="bestLabel"></span></div>
-        </div>
-      </article>
-    </div>
+  <section class="step" id="ear" data-stagger data-step="piano">
+    <h2>I learned the keyboard by ear</h2>
+    <p>I never had a teacher. I've played at fests at IIT Kharagpur and IIT Guwahati with NIT Silchar's cultural team, and put more than a hundred covers online.</p>
+    <p>The tune here is the one from the town at the top, with every note in place. Or play your own.</p>
+    <div class="keys" role="group" aria-label="Keys" id="keys"><button type="button" data-n="0">C</button><button type="button" data-n="2">D</button><button type="button" data-n="4">E</button><button type="button" data-n="5">F</button><button type="button" data-n="7">G</button><button type="button" data-n="9">A</button><button type="button" data-n="11">B</button><button type="button" data-n="12">C</button></div>
+    <div class="row"><button type="button" class="b main" id="tune">Play the town's tune</button></div>
+    <p class="small">This makes sound. The page wrote the tune from the town's number, and your browser makes the notes.</p>
+  </section>
 
-    <div class="stage" id="stage" hidden>
-      <div class="stage-bar">
-        <button type="button" class="back" id="stageBack"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>All games</button>
-        <p class="stage-title" id="stageTitle"></p>
-        <ol class="dots" id="dots" aria-hidden="true"></ol>
-        <span class="g-timer" id="gTimer" hidden><i></i><span>60s</span></span>
-      </div>
-      <div class="stage-body" id="stageBody"></div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ THROUGHLINE ============ -->
-<section class="sec wrap" id="path" aria-labelledby="path-h">
-  <header class="sec-head reveal">
-    <p class="kick"><span class="n">01</span>Throughline</p>
-    <h2 id="path-h">From site drawings <em>to software specs.</em></h2>
-  </header>
-  <ol class="path">
-    <li class="reveal">
-      <p class="kick sm">2018 → 2022</p>
-      <h3>Civil engineering</h3>
-      <p class="org">NIT Silchar · B.Tech · CGPA 8.99</p>
-      <p>Most of my family are civil engineers in government service, and I picked the branch over the others my JEE rank allowed. What I kept from it is the habit of settling a design on paper before work starts on site.</p>
-    </li>
-    <li class="reveal">
-      <p class="kick sm">2022 → 2026</p>
-      <h3>Product</h3>
-      <p class="org">Darwinbox · Product Analyst → Senior Product Analyst</p>
-      <p>I joined Darwinbox through campus placements. My role focused on defining product requirements and documenting them clearly for engineering, QA and consultants. Promoted in April 2025.</p>
-    </li>
-    <li class="reveal">
-      <p class="kick sm">2026 → 2027</p>
-      <h3>Management</h3>
-      <p class="org">XLRI Jamshedpur · PGDM, General Management</p>
-      <p>I wanted to build on my product experience with a broader business perspective. My manager and director, both XLRI alumni, encouraged me to apply. XAT 94.88 percentile, 99.67 in Quant and DI.</p>
-    </li>
-  </ol>
-</section>
-
-<!-- ============ WORK ============ -->
-<section class="sec wrap" id="work" aria-labelledby="work-h">
-  <div class="work">
-    <header class="work-side">
-      <div class="sticky reveal">
-        <p class="kick"><span class="n">02</span>Work</p>
-        <h2 id="work-h">Darwinbox</h2>
-        <p class="meta mono">JUL 2022 → MAR 2026 · 45 MONTHS · HYDERABAD</p>
-        <p class="lede">Darwinbox sells HR software to large companies across Asia, the Middle East, Europe and North America. I worked on Core HRMS, the part every other module depends on: employee records, organisation structure, access control and bulk imports.</p>
-        <ul class="badges">
-          <li>Exemplary Contributor Award, 2024</li>
-          <li>Promoted to Senior Product Analyst, Apr 2025</li>
-          <li>Mentored 3 junior analysts</li>
-        </ul>
-      </div>
-    </header>
-
-    <div class="work-list" id="cases">
-      <article class="item">
-        <p class="kick sm">Specs</p>
-        <div class="fig"><b><span data-count="200">200</span>+</b><span>Product specs</span></div>
-        <h3>Engineering-ready specs</h3>
-        <p>The count is from Confluence: feature PRDs, change specs and edge-case documents I owned across Core, Travel and shared components. These included edge cases and acceptance criteria up front, giving engineering a shared implementation reference and QA explicit test conditions. I also worked on the Core HRMS roadmap with a Senior PM.</p>
-      </article>
-      <article class="item">
-        <p class="kick sm">Analytics</p>
-        <div class="fig"><b><span data-count="700">700</span>+</b><span>features tagged</span></div>
-        <h3>Usage tracking in Pendo</h3>
-        <p>I defined a consistent, searchable tagging taxonomy and maintained it as the UI changed, keeping adoption records comparable. This supported three continuous years of records and gave roadmap discussions a usage-data reference alongside client feedback and escalations.</p>
-      </article>
-      <article class="item">
-        <p class="kick sm">Research</p>
-        <div class="fig"><b><span data-count="24000">24,000</span>+</b><span>survey responses</span></div>
-        <h3>From survey to backlog</h3>
-        <p>I set up in-app feedback for the new Profile page within days of its release. 24,000+ responses came back, and I sorted them with Engineering and QA into a ranked backlog for the same quarter. The page scored 4.3 out of 5.</p>
-      </article>
-      <article class="item">
-        <p class="kick sm">Analytics</p>
-        <div class="fig"><b><span data-count="45">45</span>%</b><span>less time on key actions</span></div>
-        <h3>Measuring the Dashboard revamp</h3>
-        <p>I owned the measurement behind the Dashboard revamp, not its design. I instrumented the old dashboard, defined the key actions people came to do, timed them, and ran the same measurement on the redesign. Across 322,000+ users, time on those actions fell 45% while completions held or rose, so people were finishing faster, not giving up. The analysis became the business case for further platform investment.</p>
-      </article>
-      <article class="item">
-        <p class="kick sm">Localisation</p>
-        <div class="fig"><b><span data-count="10">10</span>+</b><span>languages</span></div>
-        <h3>Translation workflow</h3>
-        <p>I owned the platform's translation workflow so the product team could manage routine updates independently. Each release I checked the languages I covered and used feedback from native-speaking clients to validate meaning and context.</p>
-      </article>
-      <article class="item">
-        <p class="kick sm">Quality</p>
-        <div class="fig"><b><span data-count="100">100</span>+</b><span>issues caught</span></div>
-        <h3>Pre-release reviews</h3>
-        <p>I logged 100+ issues during pre-release reviews, helping resolve them before they reached clients. I also audited the settings screens and, with UX and engineering, regrouped 50+ settings to make their names and placement more consistent.</p>
-      </article>
-    </div>
-  </div>
-
-  <!-- spec anatomy -->
-  <div class="spec reveal" aria-labelledby="spec-h">
-    <div class="spec-head">
-      <p class="kick">Inside a spec</p>
-      <h3 id="spec-h">Eight questions every PRD had to answer</h3>
-      <p>The readers included founders, the Product Head, marketing, implementation consultants and release-note authors. I used their questions to clarify the document and make it a more useful reference for everyone involved.</p>
-      <div class="spec-meter"><span class="spec-bar" aria-hidden="true"><i id="specBar"></i></span><p class="spec-status mono" id="specStatus" aria-live="polite">Tick each one off · 0 of 8</p></div>
-    </div>
-    <ol class="spec-list">
-      <li><button type="button" aria-pressed="false"><i class="ck" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span>01</span>Current behaviour</button></li>
-      <li><button type="button" aria-pressed="false"><i class="ck" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span>02</span>Reason for the change</button></li>
-      <li><button type="button" aria-pressed="false"><i class="ck" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span>03</span>Impact on other modules</button></li>
-      <li><button type="button" aria-pressed="false"><i class="ck" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span>04</span>Where it sits in the UI</button></li>
-      <li><button type="button" aria-pressed="false"><i class="ck" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span>05</span>Paid-feature dependencies</button></li>
-      <li><button type="button" aria-pressed="false"><i class="ck" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span>06</span>Import, cron and API impacts</button></li>
-      <li><button type="button" aria-pressed="false"><i class="ck" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span>07</span>Notification variable changes</button></li>
-      <li><button type="button" aria-pressed="false"><i class="ck" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span>08</span>Migration of existing data</button></li>
-    </ol>
-  </div>
-</section>
-
-<!-- ============ CASE STUDIES ============ -->
-<section class="sec wrap" id="studies" aria-labelledby="studies-h">
-  <header class="sec-head reveal">
-    <p class="kick"><span class="n">03</span>Case studies</p>
-    <h2 id="studies-h">Three problems, <em>start to finish.</em></h2>
-  </header>
-  <div class="studies">
-    <article class="study reveal">
-      <p class="kick sm">Case study 01 · Product analytics · Darwinbox</p>
-      <h3>Low adoption that pointed to a findability problem</h3>
-      <dl class="steps">
-        <div><dt>The problem</dt><dd>Pendo was available, but used mainly for surveys. Without consistent feature-level tracking, it was difficult to assess adoption after a release. Roadmap discussions relied heavily on client feedback and escalations.</dd></div>
-        <div><dt>What I did</dt><dd>I took Pendo on, defined a tagging taxonomy and tagged 700+ features, then built funnel and path views over the key Core flows: imports, lifecycle changes and settings.</dd></div>
-        <div><dt>The call</dt><dd>Low adoption could reflect limited demand or difficulty finding a feature. The path data pointed to the latter: people entered nearby flows but never reached those features. I prioritised plain-language setting names, help text and clearer placement before recommending replacement builds.</dd></div>
-        <div><dt>What happened</dt><dd>We shipped clearer names, help text and a reorganisation of existing settings to improve findability and comprehension. The same approach informed the broader settings audit described in Work.</dd></div>
-      </dl>
-    </article>
-    <article class="study two reveal">
-      <p class="kick sm">Case study 02 · Localisation · Darwinbox</p>
-      <h3>Making localisation work in context</h3>
-      <dl class="steps">
-        <div><dt>The problem</dt><dd>Strings were translated individually and hard-coded. Feedback from native-speaking clients showed that some literal translations did not fit the context in which they appeared.</dd></div>
-        <div><dt>The foundation</dt><dd>An earlier centralisation effort brought translations into an internal page and established a shared foundation. Building on that work, I focused on a workflow for client-facing teams, with clearer navigation, defined access and ownership, and a consistent way to update strings across PHP and Angular.</dd></div>
-        <div><dt>The call</dt><dd>I mapped the recurring issues across settings and their dependencies and raised the workflow improvements for the roadmap. When the work was prioritised, I owned the PRD end to end. I built on the existing approach, focusing on clear access, ownership and update steps so the product team could manage routine translations independently.</dd></div>
-        <div><dt>What happened</dt><dd>Product teams could manage routine translation updates without engineering support each cycle. Turnaround improved from waiting for a sprint to the same release cycle, across 10+ languages.</dd></div>
-      </dl>
-    </article>
-    <article class="study three reveal">
-      <p class="kick sm">Case study 03 · Strategy · XLRI Jamshedpur</p>
-      <h3>An IPO-readiness deck where every number had to survive a question</h3>
-      <dl class="steps">
-        <div><dt>The problem</dt><dd>Our team assessed for a panel whether Aster DM Healthcare's Gulf business was organisationally ready for an IPO. The argument rested on listed-peer comparisons, regulation and penalty figures, and much of that first turned up in secondary sources.</dd></div>
-        <div><dt>What I did</dt><dd>Before we presented, I traced every figure in our deck to a primary or named source, with one rule: anything that could not be traced was removed, not softened.</dd></div>
-        <div><dt>The call</dt><dd>One check involved two sourced figures: one listed peer's share-price decline since its IPO and another's twelve-month decline. The periods differed, so I found the second peer's offer price and restated both on the same basis. The review also aligned a penalty figure with the applicable company-size band and narrowed a legal claim to what the source supported.</dd></div>
-        <div><dt>What happened</dt><dd>Eight corrections completed before the panel, and a top 3 finish out of 20 teams. Where a figure could not be verified, such as the cost of a readiness programme, the deck identified who would need to assess it.</dd></div>
-      </dl>
-    </article>
-  </div>
-</section>
-
-<!-- ============ LAB ============ -->
-<section class="sec wrap" id="lab" aria-labelledby="lab-h">
-  <header class="sec-head split reveal">
-    <div>
-      <p class="kick"><span class="n">04</span>Startup Lab</p>
-      <h2 id="lab-h">Five prototypes, <em>each with a live demo.</em></h2>
-    </div>
-    <p class="lede">Each one has a working demo you can click through, and the code for all five is public on GitHub.</p>
-  </header>
-
-  <article class="feature reveal">
-    <div class="feature-copy">
-      <p class="kick sm tan">01 · Settlement · Top 3, ReEnvision 5.0</p>
-      <h3>Realium</h3>
-      <p class="big">A ₹18.6 lakh road bill, 60% paid the day after sign-off.</p>
-      <p>Public-works contractors wait months to be paid for finished work. Realium turns site-verified progress and an engineer's accountable sign-off into a claim a bank will fund. In the worked example 97% of the bill reaches the contractor, against 92.7% if they borrow informally at 18%. Our team placed 3rd of 15 at ReEnvision 5.0, XLRI's Digital Transformation Conclave, in July 2026. My slides covered the three layers below.</p>
-      <div class="links">
-        <a class="btn pri" href="https://ferventclav.github.io/realium/" target="_blank" rel="noopener">Live demo</a>
-        <a class="btn" href="https://github.com/ferventclav/realium" target="_blank" rel="noopener">GitHub</a>
-      </div>
-    </div>
-    <ol class="chain" aria-label="Realium's three layers">
-      <li><span class="mono">L1</span><b>Evidence</b><small>Work verified on site</small></li>
-      <li><span class="mono">L2</span><b>Authority</b><small>An accountable sign-off</small></li>
-      <li><span class="mono">L3</span><b>Liquidity</b><small>A bankable instrument</small></li>
-    </ol>
-  </article>
-
-  <ul class="projects">
-    <li class="reveal">
-      <p class="kick sm">02 · Memory</p>
-      <h3>Heirloom</h3>
-      <p>Keeps a firm's knowledge as records the firm owns, so it survives people leaving and AI vendors changing. The demo vault lets you ask as three different roles, make a partner leave, and export everything as one file.</p>
-      <p class="unproven"><b>Still unproven:</b> whether anyone buys memory on its own rather than bundled with an assistant. The likeliest first buyer is a regulated firm that has lived through a costly migration.</p>
-      <div class="plinks"><a href="https://ferventclav.github.io/heirloom/" target="_blank" rel="noopener">Live demo <span aria-hidden="true">↗</span></a><a href="https://github.com/ferventclav/heirloom" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a></div>
-    </li>
-    <li class="reveal">
-      <p class="kick sm">03 · Commerce</p>
-      <h3>Turnstile</h3>
-      <p>Tells people, AI shopping agents and scrapers apart in a store's traffic, then serves each the right thing: the normal page, a clean product feed, or nothing. The demo lets you tune the rules and watch six sessions re-sort.</p>
-      <p class="unproven"><b>Still unproven:</b> whether shoppers want an assistant buying for them at all. My bet is that clear controls and a visible receipt would earn that trust.</p>
-      <div class="plinks"><a href="https://ferventclav.github.io/turnstile/" target="_blank" rel="noopener">Live demo <span aria-hidden="true">↗</span></a><a href="https://github.com/ferventclav/turnstile" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a></div>
-    </li>
-    <li class="reveal">
-      <p class="kick sm">04 · Simulation</p>
-      <h3>Windtunnel</h3>
-      <p>Plays a price increase out 500 times across three customer groups and shows who leaves and how often the move backfires. A flat 12% rise holds up; at 30% it loses money in more than half the runs.</p>
-      <p class="unproven"><b>Still unproven:</b> the customer behaviour, which is set by hand. The next step is checking the model against real past price changes.</p>
-      <div class="plinks"><a href="https://ferventclav.github.io/windtunnel/" target="_blank" rel="noopener">Live demo <span aria-hidden="true">↗</span></a><a href="https://github.com/ferventclav/windtunnel" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a></div>
-    </li>
-    <li class="reveal">
-      <p class="kick sm">05 · Agents · Manakriti 3.0</p>
-      <h3>Heir</h3>
-      <p>Student committees change every year, and what the old team promised sponsors, speakers and campus offices leaves with them. Heir is five agents on one ledger: they read the club's own mail and files, catch what the handover doc missed, plan the next event and draft every email for a member to approve. The demo is a game: take over a club, then run it with Heir. Built with Team Ghost Protocol for XLRI's Manakriti 3.0 agent challenge.</p>
-      <p class="unproven"><b>Still unproven:</b> it has only run on a mock club. Calls and DMs reach it only if members forward them, so a pilot has to show they will.</p>
-      <div class="plinks"><a href="https://ferventclav.github.io/heir/" target="_blank" rel="noopener">Live demo <span aria-hidden="true">↗</span></a><a href="https://github.com/ferventclav/heir" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a></div>
-    </li>
-  </ul>
-</section>
-
-<!-- ============ RECORD ============ -->
-<section class="sec wrap" id="record" aria-labelledby="record-h">
-  <header class="sec-head reveal">
-    <p class="kick"><span class="n">05</span>Record</p>
-    <h2 id="record-h">Recognition <em>and life outside work.</em></h2>
-  </header>
-
-  <div class="record">
-    <div class="col reveal">
-      <p class="kick sm">Recognition</p>
-      <ul class="rows">
-        <li><span class="yr mono">2026</span><div><b>3rd of 15 teams, ReEnvision 5.0</b><small>XLRI Digital Transformation Conclave, with Realium</small></div></li>
-        <li><span class="yr mono">2026</span><div><b>Top 3 of 20 teams</b><small>Aster DM Healthcare, IPO readiness assessment</small></div></li>
-        <li><span class="yr mono">2024</span><div><b>Exemplary Contributor Award</b><small>Darwinbox, for cross-team delivery</small></div></li>
-        <li><span class="yr mono">2019</span><div><b>2nd, AutoCAD event</b><small>NIRMAAN '19, NIT Silchar</small></div></li>
-        <li><span class="yr mono">2018</span><div><b>3rd, ARCHENOVA smart city module</b><small>Tecnoesis '18</small></div></li>
-        <li><span class="yr mono">2018</span><div><b>2nd, Model Making</b><small>Swachhata Hi Seva 2018, Ministry of Human Resource Development</small></div></li>
-      </ul>
-    </div>
-
-    <div class="col reveal">
-      <p class="kick sm">Campus</p>
-      <ul class="rows">
-        <li><span class="yr mono">2026</span><div><b>Prodzion, XLRI's product club</b><small>Elected club member, 8 of 118 students</small></div></li>
-        <li><span class="yr mono">2026</span><div><b>AURORA 4.0 organising team</b><small>End-to-end panel, travel and hospitality for 20+ industry leaders</small></div></li>
-      </ul>
-    </div>
-
-    <div class="col reveal">
-      <p class="kick sm">Off the clock</p>
-      <ul class="rows">
-        <li><span class="yr mono">Keys</span><div><b>Keyboardist</b><small>Played with the cultural team at inter-college fests, including IIT Kharagpur and Guwahati</small></div></li>
-        <li><span class="yr mono">100+</span><div><b>Self-taught musician</b><small>Songs uploaded to my YouTube and Instagram accounts</small></div></li>
-      </ul>
-    </div>
-  </div>
-</section>
-
-<!-- ============ ASK ============ -->
-<section class="sec wrap" id="ask" aria-labelledby="ask-h">
-  <header class="sec-head reveal">
-    <p class="kick"><span class="n">06</span>Ask me</p>
-    <h2 id="ask-h">Four questions <em>I get asked.</em></h2>
-  </header>
-  <div class="asks">
-    <details class="ask reveal">
-      <summary><span class="kick sm">Career</span><b>Why move from civil engineering to software?</b><span class="rv" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></summary>
-      <div class="ans"><p>Civil engineering is still close to me. Most of my family works in it, and I still enjoy seeing how things get built. Darwinbox came to campus early, and I applied out of curiosity. Moving into product work showed me how the habit of planning a build in detail could carry over to software. A PRD does for a software team what a good drawing does for a site. I found a new setting in which to use that skill.</p></div>
-    </details>
-    <details class="ask reveal">
-      <summary><span class="kick sm">Career</span><b>Why an MBA after 45 months at Darwinbox?</b><span class="rv" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></summary>
-      <div class="ans"><p>I wanted to build on my product experience and develop a broader business perspective. Working with my manager and director helped me understand how decisions bring client needs, team priorities and business goals together. Both are XLRI alumni and encouraged and supported my application.</p></div>
-    </details>
-    <details class="ask reveal">
-      <summary><span class="kick sm">Working style</span><b>How do you keep engineers unblocked?</b><span class="rv" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></summary>
-      <div class="ans"><p>I documented edge cases, acceptance criteria and dependencies in each PRD. Before the coming sprint, I coordinated with the developers taking up the work and scheduled a knowledge transfer. The document and handover established a shared understanding, while follow-up discussions focused on decisions that needed clarification.</p></div>
-    </details>
-    <details class="ask reveal">
-      <summary><span class="kick sm">Judgement</span><b>What do you do when your own feature does not land?</b><span class="rv" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></summary>
-      <div class="ans"><p>Features I owned reached anywhere from 5% to 60% account-level adoption, and one I had high hopes for was at the low end. I initially thought rollout might explain it, then reviewed the drop-off data and reconsidered the design. The evidence did not support the value I had expected it to deliver. I would rather test my assumptions during planning than have clients encounter avoidable limitations after release.</p></div>
-    </details>
-  </div>
-</section>
-
-<!-- ============ CONTACT ============ -->
-<section class="contact wrap" id="contact" aria-labelledby="contact-h">
-  <div class="contact-in reveal">
-    <p class="kick"><span class="n">07</span>Contact</p>
-    <h2 id="contact-h">Email is the quickest way <em>to reach me.</em></h2>
-    <div class="mail">
-      <a href="mailto:bahniman30@gmail.com" class="mail-link">bahniman30@gmail.com</a>
-      <button class="cb copy" type="button" id="copy" aria-label="Copy email address">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>
-      </button>
-      <span class="copied" id="copied" role="status" aria-live="polite"></span>
-    </div>
-    <div class="links">
-      <a class="btn" href="https://www.linkedin.com/in/bahniman-talukdar-ab97a416a" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a>
-      <a class="btn" href="https://github.com/ferventclav" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
-    </div>
-  </div>
-  <footer class="foot">
-    <span>© 2026 Bahniman Talukdar</span>
-    <span class="mono">GUWAHATI · JAMSHEDPUR</span>
-  </footer>
-</section>
-
+  <section class="step last" id="hello" data-stagger data-step="hello">
+    <h2>Tell me what keeps getting lost</h2>
+    <p>An approval that stalls, a handover that drops things, a tool your team pays for and walks past. Type it, and ten thousand people will hold it up. Then write and tell me how it works today.</p>
+    <input id="say" class="say" maxlength="40" placeholder="leave requests" aria-label="What keeps getting lost" autocomplete="off">
+    <div class="row"><button type="button" class="b main" id="finale">Play your town's tune</button></div>
+    <p class="small" id="saynote">This time nothing is missing from it. <span id="seat">Tap anyone to see who they are.</span></p>
+    <p class="mail"><a href="mailto:bahniman30@gmail.com">bahniman30@gmail.com</a></p>
+    <p class="links"><a href="https://www.linkedin.com/in/bahniman-talukdar-ab97a416a">LinkedIn</a><a href="https://github.com/ferventclav">GitHub</a></p>
+    <p class="small">I made this page with AI coding tools and three.js. It has no trackers.</p>
+  </section>
 </main>
-
-<button class="float" id="float" type="button" aria-label="Back to top">
-  <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17" class="trk"/><circle cx="20" cy="20" r="17" class="ring" id="ring" pathLength="100"/></svg>
-  <span class="float-label" id="floatLabel">Top</span>
-  <svg class="up" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
-</button>
-
-<script src="lenis.min.js" defer></script>
-<script src="site.js" defer></script>
+<script>document.getElementById('town').after(document.getElementById('yours'))</script>
+<dialog id="dlg" aria-label="Prototype screen"><div id="dimg"></div><button type="button" class="b" id="dclose">Close</button></dialog>
+<script>requestAnimationFrame(()=>setTimeout(()=>{const s=document.createElement('script');s.src='app.js';document.body.append(s);}));</script>
 </body>
 </html>

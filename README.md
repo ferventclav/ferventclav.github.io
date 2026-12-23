@@ -6,6 +6,11 @@
 
 A personal portfolio about product work, analytics, and strategy. It covers Bahniman Talukdar’s documented work on Core HRMS at Darwinbox, current study at XLRI Jamshedpur, selected case studies, and five product concepts.
 
+## Two pages
+
+- `/` is the home page: a small 3D town, built with three.js and models made in Blender, that shows how requests get lost between people. `index.html`, `app.js`, `models.bin`, `fonts/` and `town.png` are its built files.
+- `/work/` is the full work history, with the case studies and the two games. The rest of this file describes that page, and its files are in `work/`.
+
 ## What you can explore
 
 - Work history, six product-work examples, and three case studies.
