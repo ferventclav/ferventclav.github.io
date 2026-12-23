@@ -1,6 +1,6 @@
 # Bahniman Talukdar: portfolio
 
-*Last updated: 1 October 2026*
+*Last updated: 23 December 2026*
 
 **Live site:** <https://ferventclav.github.io/>
 
@@ -8,7 +8,7 @@ A personal portfolio about product work, analytics, and strategy. It covers Bahn
 
 ## Two pages
 
-- `/` is the home page: a small 3D town, built with three.js and models made in Blender, that shows how requests get lost between people. `index.html`, `app.js`, `models.bin`, `fonts/` and `town.png` are its built files.
+- `/` is the home page: background, work at Darwinbox, working method, and a short list of other work. Its pictures are of a white section model of five offices, built and rendered in Blender, with one red thread that shows where an approval request goes. `index.html`, `img/`, `fonts/albert-sans.woff2` and `town.png` are its built files. The earlier 3D town is in the history at commit `5ecce20`.
 - `/work/` is the full work history, with the case studies and the two games. The rest of this file describes that page, and its files are in `work/`.
 
 ## What you can explore
