@@ -123,11 +123,11 @@ a{color:inherit;text-underline-offset:4px;text-decoration-thickness:2px}
 .stage{position:fixed;inset:0;z-index:0;overflow:hidden}
 .stage canvas{display:block;width:100%;height:100%;touch-action:pan-y}
 #labels{pointer-events:none}
-#labels span{position:absolute;left:0;top:0;white-space:nowrap;font:600 15px/1.25 var(--s);color:var(--bi);background:#FFFBF2;padding:4px 11px;border-radius:12px;text-align:center}
+#labels span{position:absolute;left:0;top:0;white-space:nowrap;font:600 15px/1.25 var(--s);color:var(--bi);background:#FFFBF2;padding:4px 11px;border-radius:12px;text-align:center;transition:opacity .25s ease}
 #labels .me{background:#F2553D;color:#fff;font-weight:700;background:#D13F28}
 #labels .on{background:var(--butter);font-weight:700}
 #labels .num{font:600 14px/1 var(--d);padding:5px 9px 3px}
-#labels .say{font:600 18px/1.2 var(--d);padding:9px 14px 6px;border-radius:18px;transform-origin:50% 100%}
+#labels .say{font:600 18px/1.2 var(--d);padding:9px 14px 6px;border-radius:18px;transform-origin:50% 100%;z-index:2;transition:opacity .25s ease}
 #labels .say::after{content:"";position:absolute;left:calc(50% - 7px);top:calc(100% - 1px);border:7px solid transparent;border-top:9px solid #FFFBF2;border-bottom:0}
 .load{position:absolute;right:calc(var(--pad) + 18vw);top:50%;display:grid;justify-items:center;gap:12px;font:600 18px/1.2 var(--d);transition:opacity .4s}.load i{width:112px;height:77px}.load.gone{opacity:0}
 
@@ -140,24 +140,24 @@ main{position:relative;z-index:1;padding:0 var(--pad);pointer-events:none}
 .play{pointer-events:auto;position:fixed;bottom:var(--lift,26px);left:calc(var(--pad) + var(--col) + 58px);right:calc(var(--pad)*.45);max-width:600px;margin:0 auto;display:grid;gap:10px;visibility:hidden;opacity:0;transform:translateY(10px);transition:opacity .18s,transform .18s,visibility 0s .18s}
 .ready .now>.play{visibility:visible;opacity:1;transform:none;transition:opacity .3s .12s,transform .3s .12s}
 .play h3{margin:0;font-size:19px}.play .ans{font-size:18px}.play .small{font-size:16px}
-.side{grid-template-columns:auto minmax(0,1fr);gap:22px;align-items:center;min-height:92px}.side>div{display:grid;gap:3px}.side .count,.side .hint,.side #heira{min-height:0}
+.side{grid-template-columns:auto minmax(0,1fr);gap:22px;align-items:center;min-height:92px}.side>div{display:grid;gap:3px}.side .count{min-height:2.8em}.side .hint{min-height:3em}.side #heira{min-height:4.1em}
 .row.mid{align-items:center;gap:10px 18px}.row.mid p{flex:1 1 220px}
 .txt{pointer-events:auto;width:100%;background:var(--bg);display:grid;grid-template-columns:minmax(0,1fr);gap:14px;justify-items:start}.txt>*{max-width:100%}
 h1{font:700 clamp(40px,min(4.1vw,8vh),60px)/1.02 var(--d);letter-spacing:-.018em;text-wrap:balance}
 /* the word itself slips out of line, and the fix puts it back */
-.lost{display:inline-block;margin-right:.03em;transform-origin:0 90%;transition:transform .55s cubic-bezier(.3,1.9,.5,1)}.ready:not(.fixed) .lost{transform:translateY(.05em) rotate(8deg)}
+.lost{display:inline-block;margin-right:.03em;transform-origin:0 90%;transition:transform .55s cubic-bezier(.3,1.9,.5,1)}:root:not(.fixed) .lost{transform:translateY(.05em) rotate(8deg)}
 h2{font:700 clamp(32px,2.8vw,42px)/1.08 var(--d);letter-spacing:-.012em;text-wrap:balance}
 h3{font:600 20px/1.25 var(--d);margin-top:8px;text-wrap:balance}
 .who{font-weight:600}.small{font-size:16px;line-height:1.5;color:var(--ink2)}
 .count{min-height:2.7em;font-variant-numeric:tabular-nums}.meta{font-weight:700;font-size:16px;line-height:1.45;color:var(--ink2);margin-top:-6px}
 .lk{border:0;background:none;padding:6px 0;margin:-6px 0;color:var(--ink);font-weight:700;cursor:pointer;text-decoration:underline 2px;text-underline-offset:4px}.lk:hover{text-decoration-color:var(--butter);text-decoration-thickness:4px}
-.ans{font:600 19px/1.35 var(--d)}.hint{min-height:3em}#laba,#whoa,#vera,#heira{min-height:2.7em}#tline:empty{display:none}
+.ans{font:600 19px/1.35 var(--d)}.hint{min-height:3em}#laba,#whoa,#vera,#heira{min-height:4.1em}#tline{min-height:2.8em;flex:1 0 100%}#skip.off{visibility:hidden;pointer-events:none}
 .row{display:flex;flex-wrap:wrap;gap:14px;padding-bottom:6px}
 .b{min-height:54px;padding:5px 24px 0;border-radius:27px;border:0;background:var(--field);color:var(--ink);box-shadow:0 6px 0 var(--edge),inset 0 0 0 2px var(--edge);font:700 19px/1 var(--d);cursor:pointer;transition:transform .09s,box-shadow .09s,background .15s}
 .b:hover{background:color-mix(in srgb,var(--field) 82%,var(--butter))}.b:active{transform:translateY(4px);box-shadow:0 2px 0 var(--edge),inset 0 0 0 2px var(--edge)}
 .b.main{background:var(--butter);color:#3B1F2B;box-shadow:0 6px 0 var(--lip)}.b.main:not(:disabled):hover{background:#FFCB5C}.b.main:active{box-shadow:0 2px 0 var(--lip)}
 .b:disabled{cursor:default;opacity:1;background:transparent;color:var(--ink2);box-shadow:inset 0 0 0 2px var(--line);transform:none}.b[aria-pressed="true"]{background:var(--field);color:var(--ink);box-shadow:0 6px 0 var(--edge),inset 0 0 0 2px var(--edge)}
-a.b{display:inline-grid;place-items:center;text-decoration:none}.fix{min-width:206px}#heir{min-width:196px}#go{min-width:196px;scroll-margin-top:calc(var(--top) + 34svh)}
+a.b{display:inline-grid;place-items:center;text-decoration:none}.fix{min-width:214px}#heir{min-width:196px}#go{min-width:196px;scroll-margin-top:calc(var(--top) + 34svh)}#skip{min-width:176px}#tune{min-width:176px}
 .opts{display:grid;gap:10px;width:100%}.opts.two{grid-template-columns:1fr 1fr}.opts.three{grid-template-columns:repeat(3,1fr)}.opts.four{grid-template-columns:repeat(4,1fr)}
 .o{position:relative;min-height:50px;padding:10px 40px 8px 16px;border-radius:18px;border:2px solid var(--edge);background:var(--field);text-align:left;font:600 17px/1.25 var(--s);cursor:pointer;transition:background .15s,border-color .15s,transform .1s}
 .o:hover{background:color-mix(in srgb,var(--field) 82%,var(--butter))}.o:active{transform:scale(.97)}.o span{display:block;font-size:15px;color:var(--ink2);font-weight:500}
@@ -208,14 +208,14 @@ dialog{border:0;border-radius:28px;padding:16px;background:var(--bg);color:var(-
   .name{font-size:19px}.walk{width:36px;height:25px}
   .stage{inset:var(--top) 0 auto;height:var(--sh);background:var(--bg);z-index:2;transition:transform .25s;overflow:visible}.stage::after{content:"";position:absolute;left:0;right:0;top:100%;height:20px;background:linear-gradient(var(--bg),transparent);pointer-events:none}.nx,.links:has(>.nx:only-child){display:none}.typing .stage{transform:translateY(-110%)}
   .load{right:0;left:0;top:26%}.load i{width:84px;height:58px}
-  main{z-index:0}.sub{display:none}.step,#door,#club,#mess,#exam,#other,#yours{min-height:0;display:block;padding:24px 0 10svh;scroll-margin-top:calc(var(--sh) + var(--top))}.play{position:static;opacity:1;transform:none;max-width:none;margin:26px 0 0;padding-top:22px;border-top:2px solid var(--line)}.ready .play{visibility:visible}.opts.four{grid-template-columns:1fr 1fr}.side{grid-template-columns:1fr;gap:12px;min-height:0;justify-items:start}.side .count{min-height:2.8em}.side .hint{min-height:4.6em}.side #heira{min-height:4.2em}
+  main{z-index:0}.sub{display:none}.step,#door,#club,#mess,#exam,#other,#yours{min-height:0;display:block;padding:24px 0 10svh;scroll-margin-top:calc(var(--sh) + var(--top))}.play{position:static;opacity:1;transform:none;max-width:none;margin:26px 0 0;padding-top:22px;border-top:2px solid var(--line)}.ready .play{visibility:visible}.opts.four{grid-template-columns:1fr 1fr}.side{grid-template-columns:1fr;gap:12px;min-height:0;justify-items:start}.side .count{min-height:4.3em}.side .hint{min-height:4.6em}.side #heira{min-height:5.6em}
   .step.hero{padding-top:calc(var(--sh) + var(--top) + 18px)}h1{font-size:clamp(32px,9.4vw,38px)}h2{font-size:31px}.hero .txt{gap:12px}.hero .b{flex:1 1 0;padding-left:12px;padding-right:12px;font-size:18px;white-space:nowrap}.fix{min-width:0}
   #labels span{font-size:14px;padding:3px 9px}#labels .say{font-size:16px;padding:7px 12px 4px}
   .step.last{padding-bottom:40px}.last .txt{grid-template-columns:minmax(0,1fr);gap:26px}.cards{gap:4px!important}
   .diary{left:10px;right:10px;bottom:10px!important;width:auto;padding:10px 14px 12px;border-radius:20px}.diary ol{margin-top:6px;gap:4px;font-size:15px}.dh strong{font-size:19px}.dh span{font-size:14px}
   .shot{--tw:158px;gap:18px}.keys{gap:3px}.sent,.sent input,.sent select{font-size:20px}
 }
-@media (max-width:600px){#laba,#whoa,#vera,#heira{min-height:4.1em!important}.side .count{min-height:4.1em}}
+@media (max-width:600px){#laba,#whoa,#vera{min-height:4.3em!important}#heira{min-height:5.6em!important}.side .count{min-height:4.3em}#tline{min-height:4.2em}}
 @media (max-width:360px){.top{gap:8px}.name{font-size:17px}.opts.two .o{padding-left:12px;padding-right:34px}}
 @media (max-height:500px) and (orientation:landscape) and (max-width:900px){:root{--sh:36svh}h1{font-size:31px}.step.hero{padding-top:calc(var(--sh) + var(--top) + 20px)}.hero .txt{gap:8px}.hero .b{flex:none;min-height:48px;padding:5px 24px 0}}
 /* toys away: one column to read, top to bottom */
@@ -482,7 +482,7 @@ dialog{border:0;border-radius:28px;padding:16px;background:var(--bg);color:var(-
     <p class="links"><a href="https://ferventclav.github.io/work/">Full work history</a><a class="nx" href="#club">Next: Heir</a></p>
   </div>
   <div class="play"><h3 id="labq">Try a name on the door</h3>
-    <div class="opts two" role="group" aria-labelledby="labq" id="lab"><button type="button" class="o" aria-pressed="true" data-v="0">Auto-trigger ONB workflow on DOJ</button><button type="button" class="o" aria-pressed="false" data-v="1">Automate onboarding</button><button type="button" class="o" aria-pressed="false" data-v="2">Send onboarding emails</button><button type="button" class="o" aria-pressed="false" data-v="3">Start onboarding tasks on the joining date</button></div>
+    <div class="opts two" role="group" aria-labelledby="labq" id="lab"><button type="button" class="o" aria-pressed="false" data-v="0">Auto-trigger ONB workflow on DOJ</button><button type="button" class="o" aria-pressed="false" data-v="1">Automate onboarding</button><button type="button" class="o" aria-pressed="false" data-v="2">Send onboarding emails</button><button type="button" class="o" aria-pressed="true" data-v="3">Start onboarding tasks on the joining date</button></div>
     <p id="laba" class="ans"></p><p class="small">I wrote the four names for this page.</p></div></section>
 
   <section class="step" id="club" data-step="club" data-side="l"><div class="txt">
@@ -493,7 +493,7 @@ dialog{border:0;border-radius:28px;padding:16px;background:var(--bg);color:var(-
     <p>We tested it on a made-up club. Its handover document listed 3 of the 15 things still owed. Heir found the other 12.</p>
     <p class="links"><a href="https://ferventclav.github.io/heir/">Try the Heir demo</a><a class="nx" href="#mess">Next: Platewise</a></p>
   </div>
-  <div class="play side"><button type="button" class="b" id="heir" aria-pressed="false">Switch Heir on</button><div><p id="heira" class="ans"></p></div></div></section>
+  <div class="play side"><button type="button" class="b" id="heir" aria-pressed="true">Switch Heir off</button><div><p id="heira" class="ans"></p></div></div></section>
 
   <section class="step" id="mess" data-step="mess" data-side="l"><div class="txt">
     <h2>Platewise: students vote on what the mess cooks</h2>
@@ -515,7 +515,7 @@ dialog{border:0;border-radius:28px;padding:16px;background:var(--bg);color:var(-
     <button type="button" class="shot" data-img="exam" data-alt="The student's page: 27 out of 40, with the marks for each question"><i><img data-src="exam" width="1112" height="518" alt="The student's page: 27 out of 40, with the marks for each question" loading="lazy"></i><span>See the student's page</span></button>
     <p class="links"><a href="https://exam-review-prototype.lovable.app">Open the prototype</a><a class="nx" href="#other">Next: Four more</a></p>
   </div>
-  <div class="play"><div class="opts two" role="group" aria-label="Version" id="ver"><button type="button" class="o" aria-pressed="true" data-v="1">Before the faculty talk</button><button type="button" class="o" aria-pressed="false" data-v="2">After it</button></div>
+  <div class="play"><div class="opts two" role="group" aria-label="Version" id="ver"><button type="button" class="o" aria-pressed="false" data-v="1">Before the faculty talk</button><button type="button" class="o" aria-pressed="true" data-v="2">After it</button></div>
     <p id="vera" class="ans"></p></div></section>
 
   <section class="step" id="other" data-step="other" data-side="l"><div class="txt">
@@ -542,7 +542,7 @@ dialog{border:0;border-radius:28px;padding:16px;background:var(--bg);color:var(-
     <p>I never had a teacher. I've played at fests at IIT Kharagpur and IIT Guwahati with NIT Silchar's cultural team, and put more than a hundred covers online.</p>
   </div>
   <div class="play"><div class="keys" role="group" aria-label="Keys" id="keys"><button type="button" data-n="0" aria-label="C">C</button><button type="button" data-n="2" aria-label="D">D</button><button type="button" data-n="4" aria-label="E">E</button><button type="button" data-n="5" aria-label="F">F</button><button type="button" data-n="7" aria-label="G">G</button><button type="button" data-n="9" aria-label="A">A</button><button type="button" data-n="11" aria-label="B">B</button><button type="button" data-n="12" aria-label="High C">C</button></div>
-    <div class="row mid"><button type="button" class="b" id="tune">Play a tune</button><p class="small">This makes sound. The page writes a new tune on each visit.</p></div></div></section>
+    <div class="row mid"><button type="button" class="b" id="tune">Play a tune</button><p class="small">This makes sound. The tune is Mozart's, played by Simone Renzi.</p></div></div></section>
 
   <section class="step tool" id="yours" data-step="yours" data-side="l"><div class="txt">
     <h2>Where would your requests get lost?</h2>
@@ -560,7 +560,7 @@ dialog{border:0;border-radius:28px;padding:16px;background:var(--bg);color:var(-
     <div class="row wide"><button type="button" class="b main" id="copy">Copy these questions</button><a class="b" id="send" href="mailto:bahniman30@gmail.com">Email them to Bahniman</a></div>
     <p class="small">What you type stays here unless you send the email yourself.</p>
   </div>
-  <div class="play"><div class="row mid" id="gorow"><button type="button" class="b" id="go">Send 100 through</button><button type="button" class="b" id="skip" hidden>Skip to the end</button><p id="tline" class="ans"></p></div>
+  <div class="play"><div class="row mid" id="gorow"><button type="button" class="b" id="go">Send 100 through</button><button type="button" class="b off" id="skip" disabled aria-hidden="true" tabindex="-1">Skip to the end</button><p id="tline" class="ans"></p></div>
     <div class="rate"><p id="rl">How many get lost at each unticked question?</p><div class="opts three" role="group" aria-labelledby="rl" id="rate"><button type="button" class="o" aria-pressed="false" data-v="0.05">1 in 20</button><button type="button" class="o" aria-pressed="true" data-v="0.1">1 in 10</button><button type="button" class="o" aria-pressed="false" data-v="0.2">1 in 5</button></div><p class="small">The odds are a guess, so set your own.</p></div></div></section>
 
   <section class="step last" id="hello" data-step="hello" data-side="c"><div class="txt">
@@ -571,7 +571,7 @@ dialog{border:0;border-radius:28px;padding:16px;background:var(--bg);color:var(-
     <div class="cards"><label for="say">Change what the cards say</label>
     <input id="say" name="say" class="say" maxlength="18" placeholder="What gets stuck?" autocomplete="off">
     <p class="small">This only changes the toys. Nothing is sent.</p></div>
-    <p class="small foot">Built with AI coding tools and three.js. No trackers. <button type="button" class="lk" data-toys>Hide the toys</button></p>
+    <p class="small foot">Built with AI coding tools and three.js. No trackers. Music: <a href="https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1400037">Carefree</a> by Kevin MacLeod (CC BY 4.0). Piano: <a href="https://commons.wikimedia.org/wiki/File:Mozart_-_12_Variations_K._265_-_Simone_Renzi.mp3">Simone Renzi</a> (CC BY 3.0). <button type="button" class="lk" data-toys>Hide the toys</button></p>
   </div></section>
 </main>
 <dialog id="dlg" aria-label="Project screen"><div id="dimg"></div><button type="button" class="b" id="dclose">Close</button></dialog>
